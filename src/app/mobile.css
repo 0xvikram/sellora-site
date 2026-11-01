@@ -1,0 +1,256 @@
+/* ---------------------------------------------------------------
+   Mobile pass (phones below 768px, portrait tablets, touch). Imported at
+   the top of globals.css, so it comes first in the cascade: rules that
+   override an unlayered globals rule carry an extra `html` for weight;
+   Tailwind utilities are layered, so these unlayered rules beat them.
+
+   Media placement, as on beans.agency on a phone: every film and still
+   fills the width, the characters sit whole and near the middle, and the
+   words sit above or below, never over the frame.
+
+   The window. Every clip and still is 16:9 with the AI mark in its
+   bottom-right corner, which is never cropped, masked or covered. A tall
+   box (4:5, 4:3, 1:1) cut from a 16:9 frame with `object-fit: cover` keeps
+   only 45-75% of the width, which either cuts the characters or the mark.
+   So on phones the frame is drawn as a window instead: the media is
+   scaled so the frame's horizontal span [x0, x0 + w] (fractions of the
+   frame width; x0 + w = 1 keeps the right edge and the mark) fills the
+   box width, anchored to the bottom (the mark stays), and its top edge
+   fades into the box ground, which is the clip's own sampled border
+   colour. The empty top of every frame (wall, night, dark ground) becomes
+   the rest of the tall box. Percent `left`/`width`/margins of an absolute
+   child resolve against the box width, so no container units are needed.
+     --win-x0   left edge of the window, fraction of the frame width
+     --win-w    window width (1 - x0: right edge kept)
+     --win-fade height of the top fade, fraction of the media height
+   Poster and <video> share one geometry: 732/720 of the frame tall
+   (cover), pushed 6 frame rows below the box, so the encoder rows at the
+   clip's bottom edge fall in the overflow (the top rows sit inside the
+   fade), as in globals.css. Same box, same visible area: the video never
+   outgrows the poster, so the poster painted at first paint stays the
+   LCP element and the swap to the video does not move a pixel.
+   --------------------------------------------------------------- */
+
+@media (max-width: 47.99rem) {
+  html .hero-media,
+  html .gates-band,
+  html .cairn-film,
+  html .work-card {
+    overflow: hidden;
+  }
+  html .hero-media > img,
+  html .hero-media > video,
+  html .gates-band > img,
+  html .gates-band > video {
+    position: absolute;
+    inset: auto auto 0;
+    left: calc(-100% * var(--win-x0) / var(--win-w));
+    width: calc(100% / var(--win-w));
+    max-width: none;
+    height: auto;
+    aspect-ratio: 1280 / 732;
+    margin: 0 0 calc(-100% / var(--win-w) * 0.0046875);
+    object-fit: cover;
+    object-position: 50% 50%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--win-fade));
+    mask-image: linear-gradient(to bottom, transparent, #000 var(--win-fade));
+  }
+}
+
+/* Below lg the cairn and the teardown cards are one
+   column, full width: the same window. */
+@media (max-width: 63.99rem) {
+  html .cairn-film > img,
+  html .cairn-film > video,
+  html .work-card .work-card-still {
+    position: absolute;
+    inset: auto auto 0;
+    left: calc(-100% * var(--win-x0) / var(--win-w));
+    width: calc(100% / var(--win-w));
+    max-width: none;
+    height: auto;
+    aspect-ratio: 1280 / 732;
+    margin: 0 0 calc(-100% / var(--win-w) * 0.0046875);
+    object-fit: cover;
+    object-position: 50% 50%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--win-fade));
+    mask-image: linear-gradient(to bottom, transparent, #000 var(--win-fade));
+  }
+}
+
+/* ---------------------------------------------------------------
+   1. Hero. Phones: a 4:5 frame, full bleed, under the nav (which lies
+   over its plain night top); the H1 and the audit form below it on night,
+   nothing over the film. Window [0.375, 1]: the three pebbles and the
+   held parcel span 0.40-0.94 of the frame, so they sit whole with their
+   centre at 48% of the box; the mark ("Veo", 0.97) keeps its corner.
+   Portrait tablets: the same window in a 3:4 frame.
+   --------------------------------------------------------------- */
+@media (max-width: 47.99rem) {
+  /* "passes five gates." stays on one line down to 320px. */
+  html .type-hero {
+    font-size: min(3rem, 12.2vw);
+  }
+  html .hero-media {
+    --win-x0: 0.375;
+    --win-w: 0.625;
+    --win-fade: 32%;
+    aspect-ratio: 4 / 5;
+    margin-top: 0;
+    background: var(--color-night);
+  }
+}
+@media (min-width: 48rem) and (max-aspect-ratio: 1249 / 1000) {
+  html .hero {
+    min-height: 0;
+  }
+  html .hero-media {
+    --win-x0: 0.375;
+    --win-w: 0.625;
+    --win-fade: 32%;
+    aspect-ratio: 3 / 4;
+    margin-top: 0;
+    overflow: hidden;
+    background: var(--color-night);
+  }
+  html .hero-media > img,
+  html .hero-media > video {
+    inset: auto auto 0;
+    left: calc(-100% * var(--win-x0) / var(--win-w));
+    width: calc(100% / var(--win-w));
+    max-width: none;
+    height: auto;
+    aspect-ratio: 1280 / 732;
+    margin: 0 0 calc(-100% / var(--win-w) * 0.0046875);
+    object-fit: cover;
+    object-position: 50% 50%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--win-fade));
+    mask-image: linear-gradient(to bottom, transparent, #000 var(--win-fade));
+  }
+}
+
+/* ---------------------------------------------------------------
+   2. Gates. Giant titles sized from the width so the longest word
+   (TEARDOWNS, 4.8em in Archivo at 66%) fits inside the margins at 320px;
+   FIVE GATES takes one line or two. The film: a 4:3 frame, window
+   [0.156, 1], which keeps arches two to five whole and puts the pebble
+   and its parcel (0.45-0.60 of the frame) at 42% of the box; centring it
+   at 50% would need the whole frame width (the mark is at the far right).
+   The cursor pebble is never rendered on touch (CursorPebble.tsx).
+   --------------------------------------------------------------- */
+@media (max-width: 47.99rem) {
+  html .type-giant {
+    font-size: clamp(2.75rem, 16.5vw, 13rem);
+  }
+  html .gates-band {
+    --win-x0: 0.15625;
+    --win-w: 0.84375;
+    --win-fade: 16%;
+    aspect-ratio: 4 / 3;
+    max-height: none;
+  }
+}
+
+/* ---------------------------------------------------------------
+   3. Metrics. Below lg the cairn is a 4:3 frame under the figures, full
+   bleed (the panel's sharp right edge becomes the screen edge). Window
+   [0.1, 1]: the stack (0.35-0.65 of the frame) centred at 45% of the box.
+   --------------------------------------------------------------- */
+@media (max-width: 63.99rem) {
+  html .cairn-film {
+    --win-x0: 0.1;
+    --win-w: 0.9;
+    --win-fade: 24%;
+    aspect-ratio: 4 / 3;
+    margin-inline: calc(-1 * var(--margin));
+    border-radius: 0;
+  }
+}
+
+/* ---------------------------------------------------------------
+   4. Teardown cards. Below lg: 4:3, stacked; the still at 60% (touch,
+   globals.css) drawn across the whole card width (window [0, 1]: the
+   pebble at 50% across, the mark in its corner). Bottom-anchored, the
+   words' scrims would hide half the pebble, so the still hangs from
+   4.9% of the card width down: the pebble (37-79% of the still's height)
+   lands in the open band between the figure and the title, centred at
+   about half the card's height. Its top sits under the figure's solid
+   scrim; its bottom edge fades into the floor tone, the fade easing off
+   from 64% across to none from 91% (the mark is never masked). The
+   floor-tone scrims behind the words stay as they are (4.5:1 over it).
+   --------------------------------------------------------------- */
+@media (max-width: 63.99rem) {
+  html .work-card {
+    --win-x0: 0;
+    --win-w: 1;
+  }
+  html .work-card .work-card-still {
+    inset: 0 auto auto 0;
+    aspect-ratio: 16 / 9;
+    margin: 4.9% 0 0;
+    margin: round(4.9%, 4px) 0 0;
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent),
+      linear-gradient(to right, transparent 64%, #000 91%);
+    -webkit-mask-composite: source-over;
+    mask-image:
+      linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent),
+      linear-gradient(to right, transparent 64%, #000 91%);
+    mask-composite: add;
+  }
+}
+
+/* ---------------------------------------------------------------
+   6. Studio. Phones: the cream still full bleed at 4:3 under the giant
+   word, cover anchored right (the mark's corner is kept), so the three
+   pebbles and the counter (0.38-0.81 of the frame) sit whole at 46%
+   across; the feathered edges stay (.feather masks the box).
+   --------------------------------------------------------------- */
+@media (max-width: 47.99rem) {
+  html #studio img.feather {
+    width: calc(100% + 2 * var(--margin));
+    max-width: none;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    margin-inline: calc(-1 * var(--margin));
+    border-radius: 0;
+    object-fit: cover;
+    object-position: 100% 50%;
+  }
+}
+
+/* ---------------------------------------------------------------
+   7. Close. Below lg the ink still is a full-bleed 16:9 band above
+   LET'S TALK (Close.tsx); 16:9 is the still's own shape, so the three
+   pebbles, the parcel and the mark are all in it.
+   --------------------------------------------------------------- */
+@media (max-width: 63.99rem) {
+  html .close-band {
+    width: calc(100% + 2 * var(--margin));
+    max-width: none;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin-inline: calc(-1 * var(--margin));
+    object-fit: cover;
+    object-position: 70% 100%;
+  }
+}
+
+/* ---------------------------------------------------------------
+   8. Touch targets: 44px tall for the standalone links and the field.
+   (Links inside running text are exempt and left alone.)
+   --------------------------------------------------------------- */
+@media (pointer: coarse) {
+  html .field {
+    height: 2.75rem;
+  }
+  html header a[href="/"],
+  html .ulink,
+  html footer nav a,
+  html footer a[href="/"],
+  html div > a[href^="mailto:"] {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}

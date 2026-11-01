@@ -1,0 +1,2520 @@
+/* ---------------------------------------------------------------
+   Ivory: the hero (src/components/IvoryHero.tsx) and sections 2-7
+   (src/components/ivory/IvoryScene.tsx), after beans.agency. Every rule
+   is under html[data-palette="ivory"], so clay and noir never match.
+   This file is imported before the rest of globals.css, so rules that
+   override a globals rule carry extra weight (`:root`).
+   --------------------------------------------------------------- */
+
+/* ---- Hero ------------------------------------------------------- */
+
+/* One scene seen from straight above: the "control table" film
+   (src/components/IvoryHero.tsx). Its floor is ivory, lighter top left
+   and warmer to the right; --ivh-ground is that floor where it meets the
+   phone still's flat edges (#F4E0C6, the still's own graded edge rows),
+   so the still has no edge on phones; on desktop the film covers the
+   whole hero. An 80px fade at the hero's foot runs into the page ivory.
+   Desktop (64rem and wider, landscape): the film covers the hero, the
+   table dead centre; positions on it are fractions of the 16:9 frame
+   (--wf/--hf: the frame's size, --fx/--fy: its offset; the hero is a
+   size container). The H1's halves flank the top pebble on one
+   baseline (y 0.21 of the frame): "We are" ends at x 0.425, "Sellora."
+   starts at x 0.59, sized to the floor right of it; the nav bottom left,
+   the pause button and "Say hello" bottom right, 24px up. All of it
+   clear of the table, the pebbles and their shadow
+   (tests/fixtures-ivory-occupancy.json, "hero-table").
+   Contrast: H1 emerald #046A38 on the floor (>= 4.4:1 at its darkest,
+   see tests); nav #5E5248 / #1A1410 on the floor (>= 6:1); "Say hello"
+   ivory #F9EBD7 on emerald (6.37). */
+
+html[data-palette="ivory"] {
+  --ivh-ground: #f4e0c6;
+  --ivh-emerald: #046a38;
+  --ivh-emerald-deep: #03482a;
+}
+
+html[data-palette="ivory"] .ivh {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--ivh-ground);
+}
+html[data-palette="ivory"] .ivh::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 80px;
+  background: linear-gradient(to bottom, rgb(249 235 215 / 0), #f9ebd7);
+  pointer-events: none;
+}
+html[data-palette="ivory"] .ivh-scene {
+  position: relative;
+  overflow: hidden;
+}
+html[data-palette="ivory"] .ivh-film {
+  position: relative;
+}
+html[data-palette="ivory"] .ivh-film :is(img, video) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The H1: Inter Tight 800 (already loaded for the header, so it never
+   swaps or shifts), flat emerald, two halves. Each half sits in its own
+   clip box (padded for the glyphs' overshoot) for the load-in. */
+html[data-palette="ivory"] .ivh-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 15vw, 6rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--ivh-emerald);
+}
+html[data-palette="ivory"] .ivh-line {
+  display: block;
+  overflow: clip;
+  padding-block: round(up, 0.08em, 4px) round(up, 0.16em, 4px);
+  margin-block: calc(-1 * round(up, 0.08em, 4px)) calc(-1 * round(up, 0.16em, 4px));
+  white-space: nowrap;
+}
+html[data-palette="ivory"] .ivh-line-in {
+  display: block;
+}
+/* "Sellora.": the full stop is the pebble's price tag (TagStop in
+   IvoryHero.tsx), pinned at its string's top, about 0.44em above the
+   baseline down to 0.12em below it, inside the half's clip box
+   (tag-* keyframes, so the load-in's ivh-* set stays words-only). It
+   sways gently (±2.5°); on desktop it swings in once the halves have
+   risen, and hovering the title swings it again. Reduced motion: still. */
+/* The box sits on the baseline (no line-box change); the tag hangs
+   0.12em below it, out of flow. */
+html[data-palette="ivory"] .ivh-tag {
+  position: relative;
+  display: inline-block;
+  width: 0.2em;
+  height: 0.44em;
+  margin-left: 4px;
+  transform-origin: 50% 0;
+}
+html[data-palette="ivory"] .ivh-tag-hover {
+  position: absolute;
+  inset: 0 0 -0.12em;
+  transform-origin: 50% 0;
+}
+html[data-palette="ivory"] .ivh-tag-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-palette="ivory"] .ivh-tag-svg {
+    animation: tag-sway 3.2s ease-in-out 2.4s infinite alternate;
+  }
+  html[data-palette="ivory"] .ivh-title:hover .ivh-tag-hover {
+    animation: tag-swing 1.4s cubic-bezier(0.3, 0, 0.3, 1);
+  }
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 5 / 4) and (prefers-reduced-motion: no-preference) {
+  html[data-palette="ivory"]:not([data-intro="skip"]) .ivh-tag {
+    transform-origin: 50% 0;
+    animation: tag-swing 1.6s cubic-bezier(0.3, 0, 0.3, 1) 750ms both;
+  }
+}
+@keyframes tag-swing {
+  0% {
+    transform: rotate(22deg);
+  }
+  22% {
+    transform: rotate(-14deg);
+  }
+  44% {
+    transform: rotate(8deg);
+  }
+  64% {
+    transform: rotate(-4deg);
+  }
+  82% {
+    transform: rotate(1.5deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes tag-sway {
+  from {
+    transform: rotate(-2.5deg);
+  }
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+
+html[data-palette="ivory"] .ivh-nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+html[data-palette="ivory"] .ivh-nav a {
+  display: block;
+  color: #5e5248;
+  transition: color 200ms;
+}
+html[data-palette="ivory"] .ivh-nav a:hover,
+html[data-palette="ivory"] .ivh-nav a[aria-current="page"] {
+  color: #1a1410;
+}
+
+html[data-palette="ivory"] .ivh-act {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+/* "Say hello": one dark emerald rectangle, ivory words, a small arrow. */
+html[data-palette="ivory"] .ivh-hello {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 2.5rem;
+  padding: 0 16px;
+  background: var(--ivh-emerald);
+  color: #f9ebd7;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  transition: background-color 200ms;
+}
+html[data-palette="ivory"] .ivh-hello:hover {
+  background: var(--ivh-emerald-deep);
+}
+html[data-palette="ivory"] .ivh-hello svg {
+  transition: transform 200ms;
+}
+html[data-palette="ivory"] .ivh-hello:hover svg {
+  transform: translateX(2px);
+}
+html[data-palette="ivory"] .ivh-pause {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: var(--ivh-emerald);
+  color: #f9ebd7;
+  transition: background-color 200ms;
+}
+html[data-palette="ivory"] .ivh-pause:hover {
+  background: var(--ivh-emerald-deep);
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-palette="ivory"] .ivh-hello svg {
+    transition: none;
+  }
+}
+
+/* Phones and portrait screens: the H1 under the header, the 6:5 still
+   full bleed under it (its edges graded to the ground), then "Say hello"
+   full width; from 48rem the stacked nav comes back beside it. */
+@media not ((min-width: 64rem) and (min-aspect-ratio: 5 / 4)) {
+  html[data-palette="ivory"] .ivh {
+    display: flex;
+    flex-direction: column;
+    padding-block: 88px 80px;
+  }
+  html[data-palette="ivory"] .ivh-title {
+    padding-inline: var(--margin);
+  }
+  html[data-palette="ivory"] .ivh-scene {
+    margin-top: 24px;
+  }
+  html[data-palette="ivory"] .ivh-film {
+    aspect-ratio: 6 / 5;
+  }
+  html[data-palette="ivory"] .ivh-nav {
+    display: none;
+  }
+  html[data-palette="ivory"] .ivh-act {
+    position: relative;
+    z-index: 2;
+    order: 3;
+    padding: 24px var(--margin) 0;
+  }
+  html[data-palette="ivory"] .ivh-hello {
+    width: 100%;
+    height: 3rem;
+  }
+}
+@media (min-width: 48rem) and (not ((min-width: 64rem) and (min-aspect-ratio: 5 / 4))) {
+  html[data-palette="ivory"] .ivh-nav {
+    position: relative;
+    z-index: 2;
+    display: block;
+    order: 4;
+    padding: 24px var(--margin) 0;
+  }
+  html[data-palette="ivory"] .ivh-hello {
+    width: auto;
+  }
+}
+
+@media (min-width: 64rem) and (min-aspect-ratio: 5 / 4) {
+  html[data-palette="ivory"] .ivh {
+    container: ivh / size;
+    height: 100svh;
+    min-height: 640px;
+    /* The 16:9 frame, covering the hero: its size and offset. */
+    --wf: max(100cqw, 100cqh * 16 / 9);
+    --hf: calc(var(--wf) * 9 / 16);
+    --fx: calc(50cqw - var(--wf) / 2);
+    --fy: calc(50cqh - var(--hf) / 2);
+  }
+  html[data-palette="ivory"] .ivh-scene {
+    position: absolute;
+    inset: 0;
+  }
+  html[data-palette="ivory"] .ivh-film {
+    position: absolute;
+    top: var(--fy);
+    left: var(--fx);
+    width: var(--wf);
+    height: var(--hf);
+  }
+  html[data-palette="ivory"] .ivh-title {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    /* As large as the floor beside the table allows: "Sellora." (3.33em
+       wide) right of it, "We are" (3.07em) left of it; at most 8.5rem. */
+    font-size: min(
+      8.5rem,
+      (100cqw - var(--margin) - var(--fx) - var(--wf) * 0.745) / 3.45,
+      (var(--fx) + var(--wf) * 0.295 - var(--margin)) / 3.15
+    );
+    pointer-events: none;
+  }
+  /* Both halves centred on the table's middle (y 0.5 of the frame), so
+     they share one baseline: "We are" ends at x 0.295 (left of the dial
+     pebble), "Sellora." starts at x 0.745 (right of the lever pebble and
+     the table's shadow). */
+  html[data-palette="ivory"] .ivh-line {
+    position: absolute;
+    top: calc(var(--fy) + var(--hf) * 0.5);
+    margin-block: 0;
+    translate: 0 -50%;
+    pointer-events: auto;
+  }
+  html[data-palette="ivory"] .ivh-line-a {
+    right: calc(100cqw - var(--fx) - var(--wf) * 0.295);
+  }
+  html[data-palette="ivory"] .ivh-line-b {
+    left: calc(var(--fx) + var(--wf) * 0.745);
+  }
+  html[data-palette="ivory"] .ivh-nav {
+    position: absolute;
+    bottom: 24px;
+    left: var(--margin);
+    z-index: 2;
+  }
+}
+/* Where the cover crops the frame's sides so far that "Sellora." would be
+   under 64px right of the table (the floor there is narrower than about
+   522px + 0.871 x the hero's height, in height bands; e.g. 1024 x 768):
+   both halves stacked
+   on the floor left of the table, centred on its middle. */
+@container ivh ((height <= 700px) and (width < 1132px)) or ((700px < height <= 800px) and (width < 1219px)) or ((800px < height <= 900px) and (width < 1306px)) or ((900px < height <= 1000px) and (width < 1393px)) or ((1000px < height <= 1100px) and (width < 1480px)) or ((1100px < height <= 1300px) and (width < 1655px)) or (aspect-ratio < 1.3) {
+  html[data-palette="ivory"] .ivh-title {
+    font-size: min(8.5rem, (var(--fx) + var(--wf) * 0.295 - var(--margin)) / 3.4);
+  }
+  html[data-palette="ivory"] .ivh-line-a {
+    right: auto;
+    left: var(--margin);
+    translate: 0 -100%;
+  }
+  html[data-palette="ivory"] .ivh-line-b {
+    left: var(--margin);
+    translate: 0 0;
+  }
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 5 / 4) {
+  html[data-palette="ivory"] .ivh-act {
+    position: absolute;
+    right: var(--margin);
+    bottom: 24px;
+    z-index: 2;
+  }
+}
+
+
+/* ---- Sections 2-7: the film is the section ------------------------ */
+
+/* After beans.agency (src/components/ivory/IvoryScene.tsx). Each
+   section's ground is its film's own backdrop: the films are graded
+   in-video (a smooth colour correction near the edge, refined frame by
+   frame) so their top rows, and the bottom rows where content follows
+   on the same colour, are one flat colour, the --ivs-bg below. Films run
+   full width, no border, radius, shadow, mask or fade. Sections meet in
+   hard cuts. Grounds (the graded films' edge rows):
+     gates          #E14424  (the arches wall)
+     read           #047541  (the read scene's wall; its floor graded to it)
+     studio         #F9EBD7  (the page ivory; the studio scene graded to it)
+     contact        #127243  (the leaking-parcel scene's wall, graded down a touch for the eyebrow)
+     band           #0D0907  (deep ink, under gates and contact)
+   Contrast (WCAG 2.x, flat grounds): ink #0D0907 on #E14424 4.77;
+   ivory #F9EBD7 on #047541 4.93, on #127243 5.09, on #0D0907 16.6;
+   ink #1A1410 on ivory 15.4. The words on the films are checked at the
+   pixel level in tests/ivory-poster.spec.ts. */
+
+html[data-palette="ivory"] .ivs {
+  position: relative;
+  isolation: isolate;
+  background: var(--ivs-bg);
+  color: var(--color-ink);
+}
+html[data-palette="ivory"] .ivs-gates {
+  --ivs-bg: #e14424;
+  --color-ink: #0d0907;
+  --color-ink-2: #0d0907;
+  --color-muted: #0d0907;
+  --color-line: rgb(13 9 7 / 0.3);
+  --color-line-2: rgb(13 9 7 / 0.55);
+  --color-control: rgb(13 9 7 / 0.6);
+  --color-vermilion: #0d0907;
+}
+html[data-palette="ivory"] :is(.ivs-read, .ivs-contact) {
+  --color-ink: #f9ebd7;
+  --color-ink-2: #f9ebd7;
+  --color-muted: #f9ebd7;
+  --color-line: rgb(249 235 215 / 0.35);
+  --color-line-2: rgb(249 235 215 / 0.6);
+  --color-control: rgb(249 235 215 / 0.6);
+  --color-vermilion: #f9ebd7;
+}
+html[data-palette="ivory"] .ivs-read {
+  --ivs-bg: #047541;
+}
+html[data-palette="ivory"] .ivs-contact {
+  --ivs-bg: #127243;
+  /* The film's floor (its bottom rows graded to it): the phone list and
+     the email plate follow the film on it. Ink on it: 4.69. */
+  --ivs-floor: #248c5e;
+}
+html[data-palette="ivory"] .ivs-studio {
+  --ivs-bg: #f9ebd7;
+}
+/* The deep ink band (gates' columns, the contact details and footer). */
+html[data-palette="ivory"] .ivs-band {
+  --color-ink: #f9ebd7;
+  --color-ink-2: #f9ebd7;
+  --color-muted: #f9ebd7;
+  --color-line: rgb(249 235 215 / 0.2);
+  --color-line-2: rgb(249 235 215 / 0.4);
+  --color-control: rgb(249 235 215 / 0.6);
+  --color-vermilion: #e34222;
+  /* Its own block formatting context, so a first child's top margin
+     never collapses through it and shows the section ground above. */
+  display: flow-root;
+  background: #0d0907;
+  color: var(--color-ink);
+}
+html[data-palette="ivory"] .ivs ::selection {
+  background: var(--color-ink);
+  color: var(--ivs-bg, #0d0907);
+}
+html[data-palette="ivory"] .ivs :focus-visible {
+  outline-color: var(--color-ink);
+}
+
+html[data-palette="ivory"] .ivs-scene {
+  position: relative;
+}
+/* Every film box is the frame's own 16:9 at every width, so the film is
+   never cropped and the notes' frame fractions are screen fractions. */
+html[data-palette="ivory"] .ivs-film {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+html[data-palette="ivory"] .ivs-film > :is(img, video) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+/* The heading block passes the pointer through to the film (Pause/Play)
+   except over its own words. */
+html[data-palette="ivory"] .ivs-head {
+  pointer-events: none;
+}
+html[data-palette="ivory"] .ivs-head :is(.ivs-eyebrow, .rv-in) {
+  width: fit-content;
+  pointer-events: auto;
+}
+html[data-palette="ivory"] .ivs-head {
+  position: relative;
+  z-index: 1;
+  width: min(var(--wrap-max, 1280px), 100% - 2 * var(--margin));
+  margin-inline: auto;
+  padding-block: var(--space-18) var(--space-8);
+}
+html[data-palette="ivory"] .ivs-eyebrow {
+  color: var(--color-ink);
+}
+/* One size for every section H2 (02 to the end; the hero's H1 is
+   bigger): --ivs-h2. Where a heading at this size would reach a
+   film's characters it moves (above the film) or breaks differently,
+   never a size down. From 90rem it grows with the viewport ("Large
+   screens" below). */
+html[data-palette="ivory"] {
+  --ivs-h2: clamp(2.5rem, 11vw, 3.5rem);
+}
+@media (min-width: 48rem) {
+  html[data-palette="ivory"] {
+    --ivs-h2: clamp(2.5rem, 5.6vw, 5.5rem);
+  }
+}
+html[data-palette="ivory"] .ivs-title {
+  margin-top: var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--ivs-h2);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  color: var(--color-ink);
+}
+html[data-palette="ivory"] .ivs-body {
+  padding-block: var(--space-12) var(--space-18);
+}
+html[data-palette="ivory"] .ivs-body:not(.grid12) {
+  display: flow-root;
+}
+html[data-palette="ivory"] .ivs-gates .ivs-body {
+  padding-top: 0;
+}
+html[data-palette="ivory"] .ivs-contact .ivs-body {
+  padding-bottom: 0;
+}
+html[data-palette="ivory"] #read .figure {
+  color: var(--color-ink);
+}
+html[data-palette="ivory"] .ivs .tool-card {
+  border-color: var(--color-line-2);
+}
+html[data-palette="ivory"] .ivs-tap {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+/* Tablets and up: the film at its own 16:9, full width; the words lie on
+   its empty wall, top left (contact: just above it). Every length
+   scales with the width, so the words keep the same place on the frame. */
+@media (min-width: 48rem) {
+  html[data-palette="ivory"] .ivs-head {
+    position: absolute;
+    inset: round(4.5vw, 4px) 0 auto;
+    padding-block: 0;
+  }
+  /* Contact (its pebbles roam the whole frame): the words sit just above
+     the film on the same colour (the film's top rows are graded to it). */
+  html[data-palette="ivory"] .ivs-scene-above .ivs-head {
+    position: relative;
+    inset: auto;
+    padding-block: round(4.5vw, 4px) var(--space-12);
+  }
+  html[data-palette="ivory"] .ivs-body {
+    padding-block: var(--space-16) var(--space-24);
+  }
+}
+@media (min-width: 64rem) {
+  html[data-palette="ivory"] .ivs-body {
+    padding-bottom: var(--space-32);
+  }
+}
+
+/* Teardowns and FAQ: flat ivory breathers. No hairline over a section
+   (sections meet in hard colour cuts). */
+html[data-palette="ivory"] :is(#work, #reviews, #faq) {
+  background: var(--color-paper);
+}
+html[data-palette="ivory"]:root main > section + section > .wrap:first-child {
+  border-top: 0;
+}
+
+/* Stacking, like beans: each section slides up over the one before. A
+   section pins once its foot reaches the viewport's foot (top: the
+   viewport height minus its own height, set by IvoryStack.tsx), so
+   nothing is ever hidden; the next one, painted later, covers it.
+   Tablets and up only, and never under reduced motion; without script
+   ([data-stack] missing) the page scrolls as normal. */
+@media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+  html[data-palette="ivory"][data-stack] main > section {
+    position: sticky;
+    top: var(--stick, 0px);
+  }
+}
+
+/* ---- Type: one voice for sections 2-7 and the footer --------------- */
+
+/* Figtree (next/font, --font-figtree, ivory only) for every word in
+   these sections: the display, sans, serif and mono variables are all
+   pointed at it inside the scope, so each existing utility (font-serif,
+   font-mono, .eyebrow, .figure, the email, the buttons)
+   picks it up. Headlines 800, tight; body 500 at 17px (phones) / 19px,
+   full strength (muted and ink-2 are the ink); eyebrows 600, 13px;
+   figures tabular. The hero (#top) and the header keep their
+   type. */
+html[data-palette="ivory"] {
+  --ivt-font: var(--font-figtree), "Helvetica Neue", Arial, sans-serif;
+  --ivt-body: 1.0625rem;
+}
+@media (min-width: 48rem) {
+  html[data-palette="ivory"] {
+    --ivt-body: 1.1875rem;
+  }
+}
+html[data-palette="ivory"] :is(.ivs, #work, #reviews, #faq) {
+  --font-display: var(--ivt-font);
+  --font-sans: var(--ivt-font);
+  --font-serif: var(--ivt-font);
+  --font-mono: var(--ivt-font);
+  --color-ink-2: var(--color-ink);
+  --color-muted: var(--color-ink);
+  font-family: var(--ivt-font);
+  font-weight: 500;
+}
+/* Headlines. */
+html[data-palette="ivory"] .ivs-title {
+  letter-spacing: -0.045em;
+}
+html[data-palette="ivory"] :is(#work, #reviews, #faq) h2 {
+  margin-top: var(--space-4);
+  font-size: var(--ivs-h2);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+}
+/* The section's second sentence, under the heading at body size. */
+html[data-palette="ivory"] .sh-quiet {
+  max-width: 40rem;
+  margin-top: var(--space-6);
+  color: var(--color-ink);
+}
+/* Eyebrows: small Figtree 600, never mono, at full strength. */
+html[data-palette="ivory"] :is(.ivs, #work, #reviews, #faq) :is(.eyebrow, .marker) {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--color-ink);
+}
+/* Item titles: gates, ledger rows, FAQ questions, tools, card words. */
+html[data-palette="ivory"] :is(.ivs, #work, #faq) :is(h3, .font-display, .tool-card) {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+html[data-palette="ivory"] :is(.ivs, #work, #faq) h3:not(.eyebrow) {
+  white-space: normal;
+}
+/* Body: every paragraph, caption, unit, answer, fact and link at the one
+   body size and weight. */
+html[data-palette="ivory"] :is(.ivs, #work, #faq) :is(
+    .font-serif,
+    .ivs-lede,
+    .ivs-figure-label,
+    .ivs-quote,
+    dd,
+    .text-\[15px\],
+    .faq-row > p
+  ) {
+  font-size: var(--ivt-body);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  white-space: normal;
+}
+html[data-palette="ivory"] :is(.ivs, #work, #faq) .ivs-quote {
+  font-size: calc(var(--ivt-body) + 0.1875rem);
+  line-height: 1.4;
+}
+/* Figures: Figtree, tabular. */
+html[data-palette="ivory"] :is(.ivs, #work, #faq) :is(.figure, .work-card-figure, [data-count]) {
+  font-variant-numeric: tabular-nums;
+}
+html[data-palette="ivory"] :is(.ivs, #work, #faq) .figure {
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+/* Section 3: beans-scale figures, two by two from 640px. */
+html[data-palette="ivory"] .ivs-figure {
+  font-size: clamp(4rem, 17vw, 5rem);
+  line-height: 0.95;
+}
+@media (min-width: 40rem) {
+  html[data-palette="ivory"] .ivs-figure {
+    font-size: clamp(4.5rem, 8.5vw, 8rem);
+  }
+}
+/* Links, buttons and the email in the same voice. */
+html[data-palette="ivory"] :is(.ivs, #work, #faq) .ulink {
+  font-weight: 600;
+}
+html[data-palette="ivory"] :is(.ivs, #work, #faq) :is(button, a[href^="mailto:"]) {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* ---- Reveal: the heading enters like beans -------------------------- */
+
+/* IvoryReveal.tsx arms each [data-reveal] block that starts below the
+   fold and sets "in" as it enters: the eyebrow fades up 8px (400 ms),
+   then each H2 line slides up out of its own clip box (.rv-line,
+   overflow clip; not an image mask), 600 ms, ease-out, 80 ms apart. The
+   clip box is padded below by the descender depth (and pulled back by
+   the same negative margin, on the 4px grid), so no glyph is cut. Only
+   transform and opacity change: the final layout is always reserved.
+   No JS or reduced motion: never armed, fully static. */
+html[data-palette="ivory"] .rv-line {
+  display: block;
+  overflow: clip;
+  padding-bottom: round(up, 0.2em, 4px);
+  margin-bottom: calc(-1 * round(up, 0.2em, 4px));
+}
+html[data-palette="ivory"] .rv-in {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-palette="ivory"] [data-reveal="armed"] .rv-in {
+    transform: translate3d(0, calc(100% + 0.3em), 0);
+  }
+  html[data-palette="ivory"] [data-reveal="armed"] .eyebrow {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  html[data-palette="ivory"] [data-reveal="in"] .eyebrow {
+    transition:
+      opacity 400ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html[data-palette="ivory"] [data-reveal="in"] .rv-in {
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1) calc(120ms + var(--rv-i, 0) * 80ms);
+  }
+}
+
+/* ---- Annotated scenes ---------------------------------------------- */
+
+/* src/components/ivory/SceneNotes.tsx, geometry in src/lib/ivory-notes.ts:
+   dots on the films' static objects, 1.5px leader lines, and labels on
+   small solid plates of the section colour (inverted while their cue
+   plays), so a label's contrast never depends on the film behind it:
+   ink #0D0907 on #E14424 4.77, ivory on #047541 4.93 and on #127243 5.09,
+   ink #1A1410 on ivory 15.4; inverted the same pairs. From 64rem the
+   labels show; below, numbered dots and a numbered list under the film. */
+html[data-palette="ivory"] .ivn {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  color: var(--color-ink);
+}
+html[data-palette="ivory"] .ivn-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+html[data-palette="ivory"] .ivn-lines polyline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  opacity: 0.55;
+  transition: opacity 200ms;
+}
+html[data-palette="ivory"] .ivn-lines polyline[data-on] {
+  opacity: 1;
+}
+html[data-palette="ivory"] .ivn-dot {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  top: calc(var(--y) * 100%);
+  display: grid;
+  place-items: center;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--ivs-bg);
+  border-radius: 999px;
+  background: var(--color-ink);
+  transform: translate(-50%, -50%);
+  transition: transform 200ms;
+}
+html[data-palette="ivory"] .ivn-dot[data-on] {
+  transform: translate(-50%, -50%) scale(1.35);
+}
+html[data-palette="ivory"] .ivn-dot-num {
+  display: none;
+}
+html[data-palette="ivory"] .ivn-label {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  top: calc(var(--y) * 100%);
+  width: var(--w, max-content);
+  max-width: 22rem;
+  padding: var(--space-2) var(--space-3);
+  border-radius: 4px;
+  background: var(--ivs-bg);
+  color: var(--color-ink);
+  font-family: var(--ivt-font);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  transition:
+    background-color 200ms,
+    color 200ms;
+}
+html[data-palette="ivory"] .ivn-label[data-on] {
+  background: var(--color-ink);
+  color: var(--ivs-bg);
+}
+html[data-palette="ivory"] .ivn-tr {
+  transform: translateX(-100%);
+}
+html[data-palette="ivory"] .ivn-bl {
+  transform: translateY(-100%);
+}
+html[data-palette="ivory"] .ivn-br {
+  transform: translate(-100%, -100%);
+}
+html[data-palette="ivory"] .ivn-bc {
+  transform: translate(-50%, -100%);
+}
+html[data-palette="ivory"] .ivn-tc {
+  transform: translateX(-50%);
+}
+/* Gates: a sign over each arch, the service's name. */
+html[data-palette="ivory"] .ivn-sign-name {
+  display: block;
+  font-weight: 700;
+}
+/* Read: the big figure straight on the wall (ivory, at least 44px bold:
+   3:1 at the worst pixel), its caption on a plate of the section colour. */
+html[data-palette="ivory"] .ivs-read .ivn-label {
+  padding: 0;
+  background: none;
+}
+html[data-palette="ivory"] .ivn-fig {
+  display: block;
+  font-size: clamp(2.25rem, 3.6vw, 4.25rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+html[data-palette="ivory"] .ivn-cap {
+  display: inline-block;
+  margin-top: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: 4px;
+  background: var(--ivs-bg);
+  transition:
+    background-color 200ms,
+    color 200ms;
+}
+html[data-palette="ivory"] .ivs-read .ivn-label[data-on] {
+  background: none;
+  color: var(--color-ink);
+}
+html[data-palette="ivory"] .ivn-label[data-on] .ivn-cap {
+  background: var(--color-ink);
+  color: var(--ivs-bg);
+}
+
+/* The numbered list under the film (below 64rem), and the read figures'
+   numbers. */
+html[data-palette="ivory"] .ivn-list {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-6) 0;
+}
+html[data-palette="ivory"] .ivn-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--ivt-body);
+  font-weight: 500;
+  line-height: 1.4;
+}
+html[data-palette="ivory"] .ivn-list-num {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding-inline: var(--space-1);
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--ivs-bg);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+html[data-palette="ivory"] .ivs-figures .ivn-list-num {
+  margin-bottom: var(--space-3);
+}
+html[data-palette="ivory"] .ivs-quote-block {
+  margin-top: var(--space-4);
+}
+
+/* The email plate: solid ink, ivory words; "Book a call" an ivory pill. */
+html[data-palette="ivory"] .ivn-cta {
+  --color-ink: #f9ebd7;
+  --color-ink-2: #f9ebd7;
+  --color-muted: #f9ebd7;
+  --color-line-2: rgb(249 235 215 / 0.4);
+  --color-control: rgb(249 235 215 / 0.6);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  width: min(var(--wrap-max, 1280px), 100% - 2 * var(--margin));
+  margin: var(--space-6) auto 0;
+  padding: var(--space-4);
+  border-radius: 4px;
+  background: #0d0907;
+  color: #f9ebd7;
+}
+html[data-palette="ivory"] .ivn-book {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding-inline: var(--space-4);
+  border-radius: 999px;
+  background: #f9ebd7;
+  color: #0d0907;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: background-color 200ms;
+}
+html[data-palette="ivory"] .ivn-book:hover {
+  background: #fff6e8;
+}
+html[data-palette="ivory"] .ivs-contact .ivn-list-num {
+  color: var(--ivs-floor);
+}
+html[data-palette="ivory"] .ivs-contact .ivs-after {
+  padding-bottom: var(--space-12);
+  background: var(--ivs-floor);
+  --color-ink: #0d0907;
+  color: var(--color-ink);
+}
+
+@media (min-width: 64rem) {
+  html[data-palette="ivory"] :is(.ivn-list, .ivs-figures) {
+    display: none;
+  }
+  html[data-palette="ivory"] .ivs-after {
+    display: contents;
+  }
+  html[data-palette="ivory"] .ivn-cta {
+    position: absolute;
+    /* 86% down the film: the film is the scene's last block, full width
+       at 16:9, under the heading when that sits above it. */
+    top: calc(100% - 100vw * 9 / 16 * 0.14);
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+    right: 5.5%;
+    z-index: 2;
+    width: auto;
+    margin: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-palette="ivory"] :is(.ivn-lines polyline, .ivn-dot, .ivn-label, .ivn-cap) {
+    transition: none;
+  }
+}
+
+/* ---- Footer ---------------------------------------------------------- */
+
+/* src/components/ivory/IvoryFooter.tsx, on the deep ink band: three
+   columns, the giant "Sellora" with its pebble, the bottom row. All words
+   ivory #F9EBD7 on #0D0907 (16.6). Links are 44px tall. */
+html[data-palette="ivory"] .ivf {
+  position: relative;
+  padding-top: var(--space-16);
+}
+html[data-palette="ivory"] .ivf-cols {
+  display: grid;
+  gap: var(--space-10) var(--space-6);
+}
+@media (min-width: 48rem) {
+  html[data-palette="ivory"] .ivf {
+    padding-top: var(--space-24);
+  }
+  html[data-palette="ivory"] .ivf-cols {
+    grid-template-columns: 1fr 1.5fr 1fr;
+  }
+}
+html[data-palette="ivory"] .ivf-h {
+  margin-bottom: var(--space-3);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--color-ink);
+}
+html[data-palette="ivory"] .ivf-list {
+  display: grid;
+  justify-items: start;
+}
+html[data-palette="ivory"] .ivf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  font-size: var(--ivt-body);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 200ms;
+}
+html[data-palette="ivory"] .ivf-link:hover {
+  text-decoration-color: #e34222;
+}
+html[data-palette="ivory"] .ivf-talk {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+html[data-palette="ivory"] .ivf-clock {
+  max-width: 30rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+/* The wordmark runs edge to edge: the SVG's viewBox is the word's ink. */
+html[data-palette="ivory"] .ivf-mark {
+  width: 100%;
+  padding-top: var(--space-16);
+}
+html[data-palette="ivory"] .ivf-word {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+html[data-palette="ivory"] .ivf-word-text {
+  font-family: var(--ivt-font);
+  font-weight: 800;
+  fill: #f9ebd7;
+}
+html[data-palette="ivory"] .ivf-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ivf-blink 5s infinite;
+}
+@keyframes ivf-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+html[data-palette="ivory"] .ivf-arm {
+  transform-box: fill-box;
+  transform-origin: 0% 29%;
+}
+html[data-palette="ivory"] .ivf:is(:hover, :focus-within) .ivf-arm {
+  animation: ivf-wave 1.2s ease-in-out 2;
+}
+@keyframes ivf-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-14deg);
+  }
+  70% {
+    transform: rotate(10deg);
+  }
+}
+html[data-palette="ivory"] .ivf-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  margin-top: var(--space-8);
+  padding-block: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--color-line);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+html[data-palette="ivory"] .ivf-bottom-end {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+/* Falling links (FallingLinks.tsx): the chip that falls, the dashed slot
+   it leaves (still the link, still clickable, same size), and Reset.
+   Chip words: ivory on emerald 6.37, ink on vermilion 4.79, ink on ivory
+   16.6. */
+html[data-palette="ivory"] .ivf-chip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border-radius: 999px;
+  font-size: var(--ivt-body);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transform-origin: 50% 50%;
+  /* Falling chips let the pointer through (to the links they pass); at
+     rest they are links again. */
+  pointer-events: none;
+}
+html[data-palette="ivory"] .ivf-chip[data-resting] {
+  pointer-events: auto;
+}
+html[data-palette="ivory"] .ivf-chip-emerald {
+  background: #046a38;
+  color: #f9ebd7;
+}
+html[data-palette="ivory"] .ivf-chip-vermilion {
+  background: #e34222;
+  color: #0d0907;
+}
+html[data-palette="ivory"] .ivf-chip-ivory {
+  background: #f9ebd7;
+  color: #0d0907;
+}
+html[data-palette="ivory"] .ivf [data-fallen] {
+  border-radius: 999px;
+  outline: 1.5px dashed rgb(249 235 215 / 0.4);
+  outline-offset: 2px;
+  color: transparent;
+}
+html[data-palette="ivory"] .ivf [data-fallen] * {
+  color: transparent;
+}
+html[data-palette="ivory"] .ivf-reset {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: underline 2px #e34222;
+  text-underline-offset: 6px;
+}
+html[data-palette="ivory"] .ivf-reset[hidden] {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-palette="ivory"] :is(.ivf-blink, .ivf-arm),
+  html[data-palette="ivory"] .ivf:is(:hover, :focus-within) .ivf-arm {
+    animation: none;
+  }
+}
+
+/* ---- Cursor ---------------------------------------------------------- */
+
+/* src/components/ivory/IvoryCursor.tsx: fine pointers from 64rem, never
+   under reduced motion. The native cursor stays on form fields and while
+   text is selected. Label pills: ivory on ink 16.6, ink on ivory 16.6,
+   ivory on emerald 6.37. */
+html[data-palette="ivory"][data-cursor-on],
+html[data-palette="ivory"][data-cursor-on] * {
+  cursor: none !important;
+}
+html[data-palette="ivory"][data-cursor-on] :is(input, textarea, select, [contenteditable="true"]),
+html[data-palette="ivory"][data-cursor-on][data-cursor-native] * {
+  cursor: auto !important;
+}
+html[data-palette="ivory"] .ivc {
+  /* On ivory: emerald body, ink lines, vermilion tag; emerald label pill. */
+  --c-body: #046a38;
+  --c-line: #0d0907;
+  --c-tag: #e34222;
+  --c-eye: #0d0907;
+  --c-pill: #046a38;
+  --c-pill-fg: #f9ebd7;
+}
+html[data-palette="ivory"] .ivc {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms;
+}
+html[data-palette="ivory"] .ivc[data-tone="emerald"] {
+  --c-body: #f9ebd7;
+  --c-line: #f9ebd7;
+  --c-tag: #e34222;
+  --c-pill: #f9ebd7;
+  --c-pill-fg: #0d0907;
+}
+html[data-palette="ivory"] .ivc[data-tone="vermilion"] {
+  --c-body: #f9ebd7;
+  --c-line: #0d0907;
+  --c-tag: #0d0907;
+  --c-pill: #0d0907;
+  --c-pill-fg: #f9ebd7;
+}
+html[data-palette="ivory"] .ivc[data-tone="ink"] {
+  --c-body: #f9ebd7;
+  --c-line: #f9ebd7;
+  --c-tag: #e34222;
+  --c-pill: #f9ebd7;
+  --c-pill-fg: #0d0907;
+}
+html[data-palette="ivory"] .ivc[data-shown] {
+  opacity: 1;
+}
+html[data-palette="ivory"] .ivc[data-state="native"] {
+  opacity: 0;
+}
+html[data-palette="ivory"] .ivc-char {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  transform-origin: 0% 100%;
+  transition: scale 160ms;
+}
+html[data-palette="ivory"] .ivc[data-state="text"] .ivc-char {
+  scale: 0.7;
+}
+html[data-palette="ivory"] .ivc[data-state="hover"] .ivc-char {
+  scale: 1.15;
+}
+html[data-palette="ivory"] .ivc-svg {
+  display: block;
+  overflow: visible;
+}
+html[data-palette="ivory"] .ivc-body {
+  fill: var(--c-body);
+  transition: fill 150ms;
+}
+html[data-palette="ivory"] .ivc-line {
+  stroke: var(--c-line);
+  transition: stroke 150ms;
+}
+html[data-palette="ivory"] .ivc-eye {
+  fill: var(--c-eye);
+}
+html[data-palette="ivory"] .ivc-tagfill {
+  fill: var(--c-tag);
+  transition: fill 150ms;
+}
+html[data-palette="ivory"] .ivc-hole {
+  fill: var(--c-body);
+  transition: fill 150ms;
+}
+/* Parts that CSS moves rotate about their own boxes. */
+html[data-palette="ivory"] :is(.ivc-eyes, .ivc-tag, .ivc-larm, .ivc-rarm) {
+  transform-box: fill-box;
+}
+html[data-palette="ivory"] .ivc-eyes {
+  transform-origin: 50% 50%;
+}
+html[data-palette="ivory"] .ivc-tag {
+  transform-origin: 30% 0%;
+}
+html[data-palette="ivory"] .ivc-larm {
+  transform-origin: 100% 0%;
+  transition: transform 200ms;
+}
+html[data-palette="ivory"] .ivc-rarm {
+  transform-origin: 0% 60%;
+}
+/* The label: a pill beside the character, never instead of it. */
+html[data-palette="ivory"] .ivc-label {
+  position: absolute;
+  top: -16px;
+  left: 44px;
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  background: var(--c-pill);
+  color: var(--c-pill-fg);
+  font-family: var(--ivt-font);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  translate: 0 -50%;
+  scale: 0.8;
+  transform-origin: 0% 50%;
+  transition:
+    opacity 160ms,
+    scale 160ms,
+    background-color 150ms,
+    color 150ms;
+}
+html[data-palette="ivory"] .ivc[data-state="label"] .ivc-label {
+  opacity: 1;
+  scale: 1;
+}
+/* Life: blink, click squash with a tag jump, the free arm holding the
+   string while scrolling, and the idle loops. */
+html[data-palette="ivory"] .ivc-blinking .ivc-eyes {
+  animation: ivc-blink 180ms ease-in-out;
+}
+@keyframes ivc-blink {
+  50% {
+    transform: scaleY(0.1);
+  }
+}
+html[data-palette="ivory"] .ivc-press .ivc-char {
+  animation: ivc-squash 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes ivc-squash {
+  40% {
+    transform: scale(1.08, 0.9);
+  }
+  70% {
+    transform: scale(0.96, 1.04);
+  }
+}
+html[data-palette="ivory"] .ivc-press .ivc-tag {
+  animation: ivc-jump 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes ivc-jump {
+  45% {
+    transform: translateY(-40px);
+  }
+}
+html[data-palette="ivory"] .ivc-scrolling .ivc-larm {
+  transform: rotate(-70deg);
+}
+html[data-palette="ivory"] .ivc-idle-toss .ivc-tag {
+  animation: ivc-toss 1.4s cubic-bezier(0.3, 0, 0.3, 1);
+}
+@keyframes ivc-toss {
+  40% {
+    transform: translateY(-210px) rotate(220deg);
+  }
+  75%,
+  100% {
+    transform: translateY(0) rotate(360deg);
+  }
+}
+html[data-palette="ivory"] .ivc-idle-twirl .ivc-tag {
+  animation: ivc-twirl 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes ivc-twirl {
+  to {
+    transform: rotate(720deg);
+  }
+}
+html[data-palette="ivory"] .ivc-idle-read .ivc-rarm {
+  animation: ivc-read 1.8s ease-in-out;
+}
+@keyframes ivc-read {
+  25%,
+  70% {
+    transform: rotate(-72deg);
+  }
+}
+html[data-palette="ivory"] .ivc-idle-read .ivc-eyes {
+  animation: ivc-nod 1.8s ease-in-out;
+}
+@keyframes ivc-nod {
+  25%,
+  55% {
+    transform: translate(18px, -8px);
+  }
+  65% {
+    transform: translate(10px, 10px);
+  }
+  75% {
+    transform: translate(10px, -4px);
+  }
+  85% {
+    transform: translate(10px, 10px);
+  }
+}
+html[data-palette="ivory"] .ivc-idle-wave .ivc-larm {
+  animation: ivc-wave 1.6s ease-in-out;
+}
+@keyframes ivc-wave {
+  20%,
+  60% {
+    transform: rotate(-100deg);
+  }
+  40%,
+  80% {
+    transform: rotate(-40deg);
+  }
+}
+/* The ivory cards' own "Open →" label gives way to the global cursor. */
+html[data-palette="ivory"] .work-card-label {
+  display: none;
+}
+/* Below 64rem the shared window (a 16:9 band, masked top and bottom) left
+   a hard ledge where its unmasked right side met the card. Ivory's stills
+   are graded on the card's own vermilion, so here the still simply covers
+   the whole card, unmasked, anchored right and bottom (the mark stays). */
+@media (max-width: 63.99rem) {
+  html[data-palette="ivory"] .work-card .work-card-still {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    margin: 0;
+    object-position: 100% 100%;
+    opacity: 1;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+html[data-palette="ivory"] [data-magnet] {
+  transition: translate 160ms;
+}
+
+/* ---- Hover moves (fine pointers) ---------------------------------------- */
+
+html[data-palette="ivory"] .ivn-label {
+  pointer-events: auto;
+}
+@media (hover: hover) and (pointer: fine) {
+  /* Gates: a column (or its arch's sign) lifts 4px, and the sign on the
+     film lights up. */
+  html[data-palette="ivory"] .ivs-gates li[data-gate] {
+    transition: transform 200ms;
+  }
+  html[data-palette="ivory"] .ivs-gates li[data-gate]:hover,
+  html[data-palette="ivory"] #services:has(.ivn-label[data-note="gate-1"]:hover) li[data-gate="1"],
+  html[data-palette="ivory"] #services:has(.ivn-label[data-note="gate-2"]:hover) li[data-gate="2"],
+  html[data-palette="ivory"] #services:has(.ivn-label[data-note="gate-3"]:hover) li[data-gate="3"],
+  html[data-palette="ivory"] #services:has(.ivn-label[data-note="gate-4"]:hover) li[data-gate="4"],
+  html[data-palette="ivory"] #services:has(.ivn-label[data-note="gate-5"]:hover) li[data-gate="5"] {
+    transform: translateY(-4px);
+  }
+  html[data-palette="ivory"] #services:has(li[data-gate="1"]:hover) .ivn-label[data-note="gate-1"],
+  html[data-palette="ivory"] #services:has(li[data-gate="2"]:hover) .ivn-label[data-note="gate-2"],
+  html[data-palette="ivory"] #services:has(li[data-gate="3"]:hover) .ivn-label[data-note="gate-3"],
+  html[data-palette="ivory"] #services:has(li[data-gate="4"]:hover) .ivn-label[data-note="gate-4"],
+  html[data-palette="ivory"] #services:has(li[data-gate="5"]:hover) .ivn-label[data-note="gate-5"],
+  html[data-palette="ivory"] .ivs-gates .ivn-label:hover {
+    background: var(--color-ink);
+    color: var(--ivs-bg);
+  }
+  /* Read: a figure's caption underlines while it counts up again. */
+  html[data-palette="ivory"] .ivs-read .ivn-label:hover .ivn-cap {
+    text-decoration: underline 2px;
+    text-underline-offset: 3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-palette="ivory"] :is(.ivs-gates li[data-gate], [data-magnet]) {
+    transition: none;
+  }
+}
+
+/* ---- Reviews ---------------------------------------------------------- */
+
+html[data-palette="ivory"] .ivr {
+  padding-block: var(--space-18);
+}
+@media (min-width: 48rem) {
+  html[data-palette="ivory"] .ivr {
+    padding-block: var(--space-24);
+  }
+}
+@media (min-width: 64rem) {
+  html[data-palette="ivory"] .ivr {
+    padding-block: var(--space-32);
+  }
+}
+
+/* src/components/ivory/Reviews.tsx: price tags on strings from a rail.
+   Tag words: ivory on emerald 6.37, ink on vermilion 4.79, ivory on ink
+   16.6. From 80rem the six hang in one row across the page; below, one
+   row that scrolls sideways (snap), the next tag peeking in. */
+html[data-palette="ivory"] .ivr-rail {
+  margin-top: var(--space-12);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--margin);
+}
+html[data-palette="ivory"] .ivr-tags {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  width: max-content;
+  padding: 0 var(--margin) var(--space-8);
+}
+/* The rail. */
+html[data-palette="ivory"] .ivr-tags::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--color-ink);
+}
+html[data-palette="ivory"] .ivr-cell {
+  position: relative;
+  flex: none;
+  width: min(76vw, 18rem);
+  padding-top: var(--len);
+  scroll-snap-align: start;
+  transform-origin: 50% 0;
+  rotate: var(--rot);
+}
+html[data-palette="ivory"] .ivr-string {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: calc(var(--len) + 24px);
+  background: var(--color-ink);
+  translate: -50% 0;
+}
+html[data-palette="ivory"] .ivr-tag {
+  position: relative;
+  margin: 0;
+  padding: var(--space-12) var(--space-5) var(--space-12);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 32px), 50% 100%, 0 calc(100% - 32px));
+}
+html[data-palette="ivory"] .ivr-hole {
+  position: absolute;
+  top: var(--space-4);
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-paper);
+  translate: -50% 0;
+}
+html[data-palette="ivory"] .ivr-emerald {
+  background: #046a38;
+  color: #f9ebd7;
+}
+html[data-palette="ivory"] .ivr-vermilion {
+  background: #e34222;
+  color: #0d0907;
+}
+html[data-palette="ivory"] .ivr-ink {
+  background: #0d0907;
+  color: #f9ebd7;
+}
+html[data-palette="ivory"] .ivr-quote {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+html[data-palette="ivory"] .ivr-name {
+  margin-top: var(--space-3);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+html[data-palette="ivory"] .ivr-hint {
+  margin-top: var(--space-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+@keyframes ivr-swing {
+  0% {
+    rotate: var(--rot);
+  }
+  15% {
+    rotate: calc(var(--rot) + 6deg);
+  }
+  35% {
+    rotate: calc(var(--rot) - 4deg);
+  }
+  55% {
+    rotate: calc(var(--rot) + 2.5deg);
+  }
+  75% {
+    rotate: calc(var(--rot) - 1deg);
+  }
+  100% {
+    rotate: var(--rot);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html[data-palette="ivory"] .ivr-cell:hover {
+    animation: ivr-swing 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@media (min-width: 80rem) {
+  html[data-palette="ivory"] .ivr-rail {
+    overflow: visible;
+  }
+  html[data-palette="ivory"] .ivr-tags {
+    width: min(var(--wrap-max, 1280px), 100% - 2 * var(--margin));
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+  html[data-palette="ivory"] .ivr-cell {
+    flex: 1 1 0;
+    width: auto;
+  }
+  html[data-palette="ivory"] .ivr-hint {
+    display: none;
+  }
+}
+
+/* ---- Studio: the words, facts and tools on the film's empty wall ---- */
+
+/* Studio.tsx (IvoryStudio) and StudioLead.tsx. Phones: stacked under the
+   film. From 64rem: one column on the frame's empty left wall under the
+   heading (aligned with it), at most 40% of the frame wide, so it never
+   reaches the characters (x >= 0.57); the chips' leader line runs to the
+   laptop. 64-80rem: the facts move just under the film. Words: ink
+   #1A1410 on the studio's ivory wall (>= 12:1); plates ivory with an ink
+   hairline. */
+html[data-palette="ivory"] .ivst {
+  display: grid;
+  gap: var(--space-6);
+  width: min(var(--wrap-max, 1280px), 100% - 2 * var(--margin));
+  margin: var(--space-6) auto 0;
+  padding-bottom: var(--space-18);
+}
+html[data-palette="ivory"] .ivst-intro {
+  max-width: 46ch;
+  margin: 0;
+  font-size: var(--ivt-body);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+html[data-palette="ivory"] .ivst-facts {
+  display: grid;
+  gap: var(--space-3);
+}
+html[data-palette="ivory"] .ivst-fact {
+  padding: var(--space-3) var(--space-4);
+  border: 1.5px solid rgb(26 20 16 / 0.35);
+  border-radius: 4px;
+  background: #f9ebd7;
+}
+html[data-palette="ivory"] .ivst-fact dt {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+html[data-palette="ivory"] .ivst-fact dd {
+  margin-top: var(--space-1);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+html[data-palette="ivory"] .ivst-tools-h {
+  margin-bottom: var(--space-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+html[data-palette="ivory"] .ivst-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  width: fit-content;
+}
+html[data-palette="ivory"] .ivst-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border: 1.5px solid var(--color-ink);
+  border-radius: 999px;
+  background: #f9ebd7;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+/* The tool's logo, in the chip's text colour. */
+html[data-palette="ivory"] .ivst-logo {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+html[data-palette="ivory"] :is(.ivst-lead, .ivst-below) {
+  display: none;
+}
+@media (min-width: 48rem) {
+  html[data-palette="ivory"] .ivst-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 64rem) {
+  html[data-palette="ivory"] .ivst {
+    position: absolute;
+    top: 36%;
+    left: max(var(--margin), calc((100% - var(--wrap-max, 1280px)) / 2));
+    z-index: 1;
+    width: min(40%, 34rem);
+    margin: 0;
+    padding: 0;
+    gap: var(--space-6);
+  }
+  html[data-palette="ivory"] .ivst-intro {
+    font-size: 1.0625rem;
+  }
+  html[data-palette="ivory"] .ivst-facts-film {
+    display: none;
+  }
+  html[data-palette="ivory"] .ivst-lead {
+    display: block;
+  }
+  html[data-palette="ivory"] .ivst-below {
+    display: block;
+    padding-block: var(--space-6) var(--space-16);
+  }
+}
+@media (min-width: 80rem) {
+  html[data-palette="ivory"] .ivst-facts-film {
+    display: grid;
+  }
+  html[data-palette="ivory"] .ivst-below {
+    display: none;
+  }
+}
+
+/* Blocks that fade up after their section's heading (the heading reveal,
+   IvoryReveal.tsx): 500 ms, after the heading's lines. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-palette="ivory"] [data-reveal="armed"] .rv-fade {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  html[data-palette="ivory"] [data-reveal="in"] .rv-fade {
+    transition:
+      opacity 500ms cubic-bezier(0.22, 1, 0.36, 1) 450ms,
+      transform 500ms cubic-bezier(0.22, 1, 0.36, 1) 450ms;
+  }
+  html[data-palette="ivory"] [data-reveal="in"] .rv-fade + .rv-fade {
+    transition-delay: 550ms;
+  }
+  html[data-palette="ivory"] [data-reveal="in"] .rv-fade + .rv-fade + .rv-fade {
+    transition-delay: 650ms;
+  }
+}
+
+/* ---- Phones and tablets (below 64rem): stills, like beans ------------- */
+
+/* No video below 64rem (IvoryFilm.tsx, IvoryHero.tsx). Each scene is its
+   phone still (`${film}-phone.jpg`): frame 0 cropped 6:5 around its
+   characters, full bleed, no radius, nothing on it. Its top and bottom
+   rows are graded flat (scratchpad tool phone_stills.py), to the section
+   ground above it and, below it, to the ground the content follows on:
+     gates     top #E14424  bottom #DE674E (its floor, a strip, then the ink band)
+     read      #047541 both
+     studio    #F9EBD7 both
+     contact   top #127243  bottom #248C5E (its floor: the steps, the plate)
+   The eyebrow and heading sit above the still, the notes follow it as a
+   plain list (IvoryScene.tsx), then the section's own content. */
+@media (max-width: 63.99rem) {
+  html[data-palette="ivory"] .ivs-film {
+    aspect-ratio: 6 / 5;
+  }
+  html[data-palette="ivory"] .ivs-film > .ivn {
+    display: none;
+  }
+  html[data-palette="ivory"] .ivs-head,
+  html[data-palette="ivory"] .ivs-scene-above .ivs-head {
+    position: relative;
+    inset: auto;
+    padding-block: var(--space-18) var(--space-8);
+  }
+  /* The notes: a plain list in the section's own type. */
+  html[data-palette="ivory"] .ivn-list {
+    display: grid;
+    gap: var(--space-2);
+    width: min(var(--wrap-max, 1280px), 100% - 2 * var(--margin));
+    margin-inline: auto;
+    padding-block: var(--space-8) 0;
+  }
+  html[data-palette="ivory"] .ivn-list li {
+    display: block;
+    font-size: var(--ivt-body);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  /* Gates: the still ends on its floor; a strip of that floor, then the band. */
+  html[data-palette="ivory"] .ivs-gates .ivs-scene::after {
+    content: "";
+    display: block;
+    height: var(--space-12);
+    background: #de674e;
+  }
+}
+
+
+/* Phones: the "Book a call" pill (BookPill.tsx). Emerald, ivory words
+   (6.37:1), clear of the home indicator; slides up past the hero. */
+html[data-palette="ivory"] .ivb-pill {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding: 0 var(--space-5) 0 var(--space-3);
+  border-radius: 999px;
+  background: var(--ivh-emerald);
+  color: #f9ebd7;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(calc(100% + 24px));
+  transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 200ms, background-color 200ms;
+}
+html[data-palette="ivory"] .ivb-pill[data-shown] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+html[data-palette="ivory"] .ivb-pill:active {
+  background: var(--ivh-emerald-deep);
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-palette="ivory"] .ivb-pill {
+    transform: none;
+    transition: opacity 200ms;
+  }
+}
+@media (min-width: 64rem) {
+  html[data-palette="ivory"] .ivb-pill {
+    display: none;
+  }
+}
+
+/* ---- Large screens: the 1440 layout, larger --------------------------- */
+
+/* From 90rem (1440px) to 2560px everything scales with the viewport, so
+   1920 and 2560 read as a larger 1440, not an emptier one: the root font
+   size (16px at 1440; every rem, Tailwind spacing and rem type), the
+   4px spacing tokens (in rem here), the gutter, the margin (80px at
+   1440) and the content column (1280px at 1440) all grow by 100vw/1440,
+   capped at 2560. Below 90rem nothing here applies. */
+@media (min-width: 90rem) {
+  html[data-palette="ivory"] {
+    --vw1: min(1vw, 25.6px);
+    font-size: calc(var(--vw1) * 100 / 90);
+    --margin: calc(var(--vw1) * 5.5556);
+    --gap: 1.5rem;
+    --wrap-max: calc(var(--vw1) * 88.8889);
+    --ivs-h2: calc(var(--vw1) * 5.6);
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-14: 3.5rem;
+    --space-16: 4rem;
+    --space-18: 4.5rem;
+    --space-20: 5rem;
+    --space-24: 6rem;
+    --space-28: 7rem;
+    --space-32: 8rem;
+    --space-40: 10rem;
+  }
+  /* (The footer's wordmark keeps running edge to edge.) */
+  html[data-palette="ivory"] .wrap:not(.ivf-mark) {
+    width: min(var(--wrap-max), 100% - 2 * var(--margin));
+  }
+  /* The header's px sizes (Nav.tsx utilities), in rem here. */
+  html[data-palette="ivory"] header > .wrap {
+    height: 6rem;
+  }
+  html[data-palette="ivory"] header .text-\[22px\] {
+    font-size: 1.375rem;
+  }
+  html[data-palette="ivory"] header .text-\[15px\] {
+    font-size: 0.9375rem;
+  }
+}
+
+/* ---- Side index (SideIndex.tsx) ---------------------------------------- */
+
+/* Ivory home from 80rem: the home sections' content starts one grid
+   column in (--ivx-gutter: one column and its gap of the content
+   column), so the fixed index in that column never sits over a heading
+   or body copy. The hero (its own nav in that column) and the footer
+   (falling links, pixel geometry) keep their layout. Words: ink #1A1410
+   on ivory 15.4; ivory on #047541 4.93, on #127243 5.09, on #0D0907
+   16.6; ink #0D0907 on #E14424 4.77. */
+html[data-palette="ivory"] .ivx {
+  display: none;
+}
+@media (min-width: 80rem) {
+  html[data-palette="ivory"]:has(.ivx) {
+    /* On the 4px grid (every offset is a multiple of 4px). */
+    --ivx-gutter: round(calc((min(var(--wrap-max, 1280px), 100vw - 2 * var(--margin)) - 11 * var(--gap)) / 12 + var(--gap)), 4px);
+  }
+  html[data-palette="ivory"]:has(.ivx) :is(#read, #work, #studio, #services, #reviews, #faq, #contact) :is(.wrap, .ivs-head):not(.ivf, .ivf *),
+  html[data-palette="ivory"]:has(.ivx) .ivr-tags {
+    padding-left: var(--ivx-gutter);
+  }
+  html[data-palette="ivory"]:has(.ivx) .ivst {
+    left: calc(max(var(--margin), (100% - var(--wrap-max, 1280px)) / 2) + var(--ivx-gutter));
+  }
+
+  html[data-palette="ivory"] .ivx {
+    --ivx-row: 1.75rem;
+    --ivx-ink: #1a1410;
+    --ivx-tag: #e34222;
+    --ivx-hole: #f9ebd7;
+    position: fixed;
+    top: 50%;
+    left: max(var(--margin), (100vw - var(--wrap-max, 1280px)) / 2);
+    z-index: 40;
+    display: block;
+    width: calc(var(--ivx-gutter) - var(--gap));
+    color: var(--ivx-ink);
+    translate: 0 -50%;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 240ms,
+      visibility 0s 240ms,
+      color 150ms;
+  }
+  html[data-palette="ivory"] .ivx[data-shown] {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 240ms,
+      color 150ms;
+  }
+  /* Something it must never cover is under it: step aside (unless it
+     holds keyboard focus). */
+  html[data-palette="ivory"] .ivx[data-shown][data-clash]:not(:focus-within) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  html[data-palette="ivory"] .ivx[data-tone="emerald"],
+  html[data-palette="ivory"] .ivx[data-tone="ink"] {
+    --ivx-ink: #f9ebd7;
+  }
+  html[data-palette="ivory"] .ivx[data-tone="vermilion"] {
+    --ivx-ink: #0d0907;
+    --ivx-tag: #0d0907;
+    --ivx-hole: #e14424;
+  }
+  html[data-palette="ivory"] .ivx-box {
+    position: relative;
+  }
+  html[data-palette="ivory"] .ivx-list {
+    display: grid;
+  }
+  html[data-palette="ivory"] .ivx-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: var(--ivx-row);
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    color: currentColor;
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 200ms;
+  }
+  html[data-palette="ivory"] .ivx-link:hover {
+    text-decoration-color: currentColor;
+  }
+  html[data-palette="ivory"] .ivx-link[aria-current] {
+    font-weight: 700;
+  }
+  html[data-palette="ivory"] .ivx-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  html[data-palette="ivory"] .ivx-no {
+    min-width: 1.125rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  /* The tag: BrandMark's tag on its string, hanging in the margin left of
+     the active link; it drops to the next link on a spring (500 ms) and
+     swings after it, a damped pendulum about the string's top. */
+  html[data-palette="ivory"] .ivx-tag {
+    position: absolute;
+    top: calc(var(--ivx-row) / 2 - 1.48rem);
+    left: -1.25rem;
+    width: 0.75rem;
+    pointer-events: none;
+    translate: 0 calc(var(--ivx-i, 0) * var(--ivx-row));
+    transition: translate 500ms linear(0, 0.3 8%, 0.86 20%, 1.08 30%, 1.11 36%, 1.05 48%, 0.99 62%, 1.005 78%, 1);
+  }
+  html[data-palette="ivory"] .ivx-tag-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    transform-origin: 6.25% 18.5%;
+    rotate: 19deg;
+  }
+  html[data-palette="ivory"] .ivx-string {
+    stroke: var(--ivx-ink);
+    transition: stroke 150ms;
+  }
+  html[data-palette="ivory"] .ivx-tagfill {
+    fill: var(--ivx-tag);
+    transition: fill 150ms;
+  }
+  html[data-palette="ivory"] .ivx-hole {
+    fill: var(--ivx-hole);
+    transition: fill 150ms;
+  }
+  html[data-palette="ivory"] .ivx-tag-svg[data-swing="down"] {
+    animation: ivx-swing-down 900ms cubic-bezier(0.3, 0.7, 0.4, 1);
+  }
+  html[data-palette="ivory"] .ivx-tag-svg[data-swing="up"] {
+    animation: ivx-swing-up 900ms cubic-bezier(0.3, 0.7, 0.4, 1);
+  }
+}
+@keyframes ivx-swing-down {
+  0% {
+    rotate: 19deg;
+  }
+  25% {
+    rotate: 35deg;
+  }
+  50% {
+    rotate: 9deg;
+  }
+  72% {
+    rotate: 24deg;
+  }
+  88% {
+    rotate: 17deg;
+  }
+  100% {
+    rotate: 19deg;
+  }
+}
+@keyframes ivx-swing-up {
+  0% {
+    rotate: 19deg;
+  }
+  25% {
+    rotate: 3deg;
+  }
+  50% {
+    rotate: 29deg;
+  }
+  72% {
+    rotate: 14deg;
+  }
+  88% {
+    rotate: 21deg;
+  }
+  100% {
+    rotate: 19deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-palette="ivory"] :is(.ivx, .ivx-tag, .ivx-link, .ivx-string, .ivx-tagfill, .ivx-hole) {
+    transition: none !important;
+  }
+  html[data-palette="ivory"] .ivx-tag-svg {
+    animation: none !important;
+  }
+}
+
+/* ---- Top button (TopButton.tsx) ---------------------------------------- */
+
+/* Round, 48px, bottom right, every width. Below 64rem directly above the
+   "Book a call" pill (16px from the edge, 12px over it); from 64rem in
+   the corner. Colours from the ground under it: ivory on emerald 6.37
+   (on ivory grounds), ink on ivory 16.6 (on emerald and ink grounds),
+   ivory on ink 16.6 (on vermilion). */
+html[data-palette="ivory"] .ivup {
+  --ivup-bg: #046a38;
+  --ivup-fg: #f9ebd7;
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + 3rem + 12px + env(safe-area-inset-bottom));
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  background: var(--ivup-bg);
+  color: var(--ivup-fg);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition:
+    transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 200ms,
+    background-color 150ms,
+    color 150ms;
+}
+html[data-palette="ivory"] .ivup[data-shown] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+html[data-palette="ivory"] .ivup[data-tone="emerald"],
+html[data-palette="ivory"] .ivup[data-tone="ink"] {
+  --ivup-bg: #f9ebd7;
+  --ivup-fg: #0d0907;
+}
+html[data-palette="ivory"] .ivup[data-tone="vermilion"] {
+  --ivup-bg: #0d0907;
+  --ivup-fg: #f9ebd7;
+}
+html[data-palette="ivory"] .ivup:focus-visible {
+  outline: 2px solid var(--ivup-bg);
+  outline-offset: 3px;
+}
+html[data-palette="ivory"] .ivup svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+@media (min-width: 64rem) {
+  html[data-palette="ivory"] .ivup {
+    right: 24px;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-palette="ivory"] .ivup {
+    transform: none;
+    transition: opacity 200ms;
+  }
+}
+
+/* ---- Brief (BriefForm.tsx) --------------------------------------------- */
+
+/* On the contact film's floor (#248C5E), under the film. Words: ink
+   #0D0907 on the floor 4.69; ink on ivory fields and chips 16.6; ivory on
+   ink (Next, picked chips, the current step) 16.6. Focus rings ivory on
+   the floor (3.6, non-text). */
+html[data-palette="ivory"] .ivq-band {
+  --color-ink: #0d0907;
+  display: flow-root;
+  padding-block: var(--space-12) var(--space-18);
+  background: var(--ivs-floor);
+  color: #0d0907;
+}
+html[data-palette="ivory"] .ivq {
+  display: grid;
+  gap: var(--space-8) var(--gap);
+}
+html[data-palette="ivory"] .ivq-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+html[data-palette="ivory"] .ivq-intro {
+  max-width: 26rem;
+  margin-top: var(--space-3);
+  font-size: var(--ivt-body);
+  font-weight: 500;
+  line-height: 1.45;
+}
+html[data-palette="ivory"] .ivq-pebble {
+  display: none;
+}
+html[data-palette="ivory"] .ivq-hop {
+  display: inline-block;
+  transform-origin: 50% 90%;
+  rotate: calc(var(--ivq-step, 0) * 3deg - 6deg);
+  transition: rotate 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+html[data-palette="ivory"] .ivq-mark {
+  display: block;
+  width: 4.5rem;
+  height: 4.5rem;
+}
+html[data-palette="ivory"] .ivq-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+html[data-palette="ivory"] .ivq-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.75rem;
+  padding: 0 0.75rem 0 0.5rem;
+  border: 1.5px solid #0d0907;
+  border-radius: 4px 999px 999px 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+}
+/* The tag's punched hole. */
+html[data-palette="ivory"] .ivq-tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+html[data-palette="ivory"] .ivq-tag[data-state="done"] {
+  background: #f9ebd7;
+}
+html[data-palette="ivory"] .ivq-tag[data-state="now"] {
+  background: #0d0907;
+  color: #f9ebd7;
+}
+html[data-palette="ivory"] .ivq-form {
+  display: grid;
+  gap: var(--space-8);
+  min-width: 0;
+}
+html[data-palette="ivory"] .ivq[data-js] .ivq-form {
+  gap: 0;
+}
+html[data-palette="ivory"] .ivq-step {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+html[data-palette="ivory"] .ivq[data-js] .ivq-step:not([data-now]) {
+  display: none;
+}
+html[data-palette="ivory"] .ivq-q {
+  display: block;
+  width: 100%;
+  margin-bottom: var(--space-4);
+  padding: 0;
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+html[data-palette="ivory"] .ivq-n {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+html[data-palette="ivory"] .ivq-hint {
+  font-size: var(--ivt-body);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+html[data-palette="ivory"] .ivq-input {
+  width: 100%;
+  max-width: 40rem;
+  min-height: 3.5rem;
+  padding: 0 var(--space-4);
+  border: 2px solid #0d0907;
+  border-radius: 4px;
+  background: #f9ebd7;
+  color: #0d0907;
+  font-family: var(--ivt-font);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+html[data-palette="ivory"] .ivq-input::placeholder {
+  color: #5e5248;
+  opacity: 1;
+}
+html[data-palette="ivory"] .ivq-area {
+  min-height: 7rem;
+  padding-block: var(--space-3);
+  resize: vertical;
+}
+html[data-palette="ivory"] .ivq :is(.ivq-input, button, a):focus-visible,
+html[data-palette="ivory"] .ivq-chip input:focus-visible + span {
+  outline: 3px solid #f9ebd7;
+  outline-offset: 2px;
+}
+html[data-palette="ivory"] .ivq-input[aria-invalid] {
+  box-shadow: 0 0 0 2px #0d0907;
+}
+html[data-palette="ivory"] .ivq-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+html[data-palette="ivory"] .ivq-chip {
+  position: relative;
+  display: inline-flex;
+}
+html[data-palette="ivory"] .ivq-chip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+html[data-palette="ivory"] .ivq-chip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 2px solid #0d0907;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition:
+    background-color 150ms,
+    color 150ms;
+}
+html[data-palette="ivory"] .ivq-chip input:checked + span {
+  background: #0d0907;
+  color: #f9ebd7;
+}
+/* Picked is never colour alone: a tick. */
+html[data-palette="ivory"] .ivq-chip input:checked + span::before {
+  content: "✓";
+}
+html[data-palette="ivory"] .ivq-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  font-size: 1rem;
+  font-weight: 700;
+}
+html[data-palette="ivory"] .ivq-error::before {
+  content: "!";
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: #0d0907;
+  color: #f9ebd7;
+  font-size: 0.8125rem;
+}
+html[data-palette="ivory"] .ivq-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-6);
+}
+html[data-palette="ivory"] .ivq-next,
+html[data-palette="ivory"] .ivq-book {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding: 0 var(--space-5);
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: background-color 200ms;
+}
+html[data-palette="ivory"] .ivq-next {
+  background: #0d0907;
+  color: #f9ebd7;
+}
+html[data-palette="ivory"] .ivq-book {
+  background: #f9ebd7;
+  color: #0d0907;
+}
+html[data-palette="ivory"] .ivq-book:hover {
+  background: #fff6e8;
+}
+html[data-palette="ivory"] .ivq-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0d0907;
+  text-decoration: underline 2px;
+  text-underline-offset: 6px;
+}
+html[data-palette="ivory"] .ivq-done {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  outline: none;
+}
+html[data-palette="ivory"] .ivq-thanks {
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+html[data-palette="ivory"] .ivq-sub {
+  max-width: 34rem;
+  margin-block: var(--space-3) var(--space-6);
+  font-size: var(--ivt-body);
+  font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 64rem) {
+  html[data-palette="ivory"] .ivq-band {
+    padding-block: var(--space-8) var(--space-24);
+  }
+  html[data-palette="ivory"] .ivq {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    column-gap: calc(var(--gap) * 2);
+  }
+  html[data-palette="ivory"] .ivq-pebble {
+    display: block;
+    margin-top: var(--space-6);
+  }
+  html[data-palette="ivory"] .ivq-title {
+    font-size: 2.25rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-palette="ivory"] .ivq-hop[data-moved] > .ivq-mark {
+    animation: ivq-hop 560ms cubic-bezier(0.3, 0.7, 0.4, 1);
+  }
+}
+@keyframes ivq-hop {
+  0% {
+    transform: none;
+  }
+  20% {
+    transform: scale(1.08, 0.9);
+  }
+  48% {
+    transform: translateY(-14px) scale(0.96, 1.05);
+  }
+  76% {
+    transform: scale(1.05, 0.95);
+  }
+  100% {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-palette="ivory"] :is(.ivq-hop, .ivq-chip span, .ivq-next, .ivq-book) {
+    transition: none;
+  }
+}
+
+/* ---- Hero load-in (IvoryHero.tsx) -------------------------------------- */
+
+/* Desktop only (phones get none), about 1 s, once per page load
+   (html[data-intro="skip"] on a client return), words only: the film
+   plays from the first frame untouched. The header's pebble pops (scale
+   and turn, settling); the H1's halves rise out of their boxes (90 ms
+   apart); the nav links (55 ms apart), the pause button and "Say hello"
+   fade up. Only transform and opacity, so nothing moves layout. */
+@media (min-width: 64rem) and (min-aspect-ratio: 5 / 4) and (prefers-reduced-motion: no-preference) {
+  html[data-palette="ivory"]:not([data-intro="skip"]) .ivh-line-in {
+    animation:
+      ivh-rise 650ms cubic-bezier(0.22, 1, 0.36, 1) calc(150ms + var(--i, 0) * 90ms) both;
+  }
+  html[data-palette="ivory"]:not([data-intro="skip"]) .ivh-nav li {
+    animation: ivh-up 450ms cubic-bezier(0.22, 1, 0.36, 1) calc(320ms + var(--i, 0) * 55ms) both;
+  }
+  html[data-palette="ivory"]:not([data-intro="skip"]) .ivh-act {
+    animation: ivh-up 450ms cubic-bezier(0.22, 1, 0.36, 1) 560ms both;
+  }
+  html[data-palette="ivory"]:not([data-intro="skip"]) .ivh-mark {
+    transform-origin: 50% 85%;
+    animation: ivh-pop 560ms cubic-bezier(0.34, 1.56, 0.64, 1) 40ms both;
+  }
+}
+@keyframes ivh-rise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes ivh-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ivh-pop {
+  0% {
+    transform: scale(0.2) rotate(-30deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Read, 64-80rem: the heading a touch higher on the wall, so its second
+   line clears the first figure's note at the narrowest widths. */
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  html[data-palette="ivory"] .ivs-read .ivs-head {
+    top: round(2vw, 4px);
+  }
+}
+
+/* Contact, from 64rem: the heading on the film's empty top wall, a
+   little higher than the others (the pebbles' heads reach the top
+   third of the frame, tests/fixtures-ivory-occupancy.json). */
+@media (min-width: 64rem) {
+  html[data-palette="ivory"] .ivs-contact .ivs-head {
+    top: round(2vw, 4px);
+  }
+}

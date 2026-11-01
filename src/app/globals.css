@@ -1,0 +1,1407 @@
+@import "tailwindcss";
+@import "./mobile.css";
+@import "./ivory-poster.css";
+
+/* ---------------------------------------------------------------
+   Direction B, "light gallery". One ground (paper), one ink, one dark
+   plate (charcoal), and one rationed accent: vermilion, spent only on
+   the 8px rule at the top of every page, link underlines and the single
+   marker per section. Never on text, fills or buttons.
+   Hex copies for the OG image live in src/lib/tokens.ts; keep in sync.
+   Contrast (WCAG 2.x, computed):
+     ink #111110       17.19 paper · 15.67 plate
+     ink-2 (ink 82%)   10.6  paper
+     muted #6A665F      5.19 paper ·  4.73 plate
+     paper on charcoal 15.25 · paper 74% 8.4 · paper 60% 5.9 · 55% 5.2
+     vermilion #C2381C  4.93 paper (rule, underlines, marker only)
+     line (ink 12%) and line-2 (ink 22%) are hairlines, not text.
+
+   Direction C, "Pebbles": three colour worlds, each sampled from the
+   edge pixels of its own footage (ffmpeg area-average of the frame
+   border) so the loops and stills sit in their section with no visible
+   rectangle. One world per section; paper stays the ground elsewhere.
+     night #161A1A  hero-poster border mean (ink-2.jpg #151818, a hero
+                    frame #17181B). Hero, metrics band.
+       paper on night 15.96 · paper 74% 9.14 · paper 70% 8.34 · 60% 6.44
+       paper 70% over the hero scrim (night 75% on a #8A8A8A frame) 6.35
+     clay #BB562D   gates.webm / clay-1.jpg top border (the wall): the
+                    band's backdrop only, never under text.
+     clay-floor #D27346  the same clip's floor (bottom 20% of the frame).
+                    Every clay text sits on the floor tone, because no
+                    text colour reaches 4.5:1 on #BB562D (black 4.48,
+                    white 4.69, clay-ink 4.06).
+       clay-ink #1E0B05 on floor 5.68 · clay-ink 85% (muted) 4.70 ·
+       clay-ink 90% (ink-2) 5.07 · floor on clay-ink (order marker) 5.68
+     cream #E9E2D1  cream-1.jpg border mean (top #E7DFCE, bottom #EAE3D4).
+       ink on cream 14.63 · ink 74% 7.19 · muted-cream #5C5852 5.47
+       (B's muted #6A665F is 4.42 on cream, so cream gets its own).
+
+   Direction C v2, "weight" (new pairs; computed, plus a pixel check):
+     night-plate #101616  the parcel film's own ground (frame border mean
+                    #0C1313 sides, #111818 top). The price plate.
+       paper on night-plate 16.64 · paper 60% (plate note) 6.56
+     teardown cards (clay floor ground, pebble still behind on hover):
+       clay-ink on floor 5.68 · clay-ink 90% (period, chip) 5.06; the
+       words sit on floor-tone scrims, worst ground pixel under the title
+       with the still fully shown 5.52 (sampled at 390, 1024, 1440).
+     "Open →" label: paper on ink 17.19.
+     tool cards: ink on cream 14.63 (hairline ink 22%, not text).
+     close on night: as the hero (paper 15.96, 74% 9.14, 60% 6.44).
+     Exempt, aria-hidden decoration: the giant titles (paper 38% on night,
+     clay-ink 45% on floor, ink 22% on paper, ink 30% on cream) and the
+     ring of type (front clay-ink on floor 5.68, far side 24%).
+
+   Build-time palettes (NEXT_PUBLIC_PALETTE; blocks below the worlds).
+   clay = every value above, unchanged. Palettes v2, "three colours per
+   frame": in noir and ivory every section sits on the page ground with
+   the dominant and the accent in it; films and stills are rounded panels
+   of their own sampled edge tone (ffmpeg area means). Computed WCAG 2.x
+   ratios; body text >= 4.5, text >= 24px >= 3, decoration exempt.
+   noir (ground #0B0B0B, plate #151515, ink #F2F2F2; dominant hot pink
+   #FF2DAB, accent chartreuse #D4FF3F):
+     ink 17.58 ground · 16.31 plate · ink 82% 11.82 · muted (ink 62%)
+       7.01 ground · 6.82 plate · ink 74% (hero) 9.70
+     chartreuse text (eyebrows, prices, live marker, chips, "Open →"
+       label on #0B0B0B, TALK) 17.04 ground · 15.80 plate · 17.13 price
+       plate #0A0A0A · 16.08 hero film edge #131313 · 10.00 on the worst
+       hero ground pixel #393939
+     pink text (quiet H2 lines, hover text) 5.83 ground · 5.40 plate;
+       hero H1 line 2 (>= 48px) 3.42 on the worst hero ground #393939
+     pink card #FF2DAB: #0B0B0B 5.83 · 90% (period) 5.39 · 85% 5.08;
+       chip #0B0B0B on chartreuse 17.04, chip edge #0B0B0B (chartreuse
+       on pink is 2.92, so not the edge)
+     order pill: #0B0B0B on chartreuse 17.04 (square pink, decoration)
+     price plate #0A0A0A: ink 17.68 · chartreuse note 17.13
+     Panels: hero and cairn #131313, parcel #0A0A0A, arches wall
+       #FC33AB, studio still pink (no feather, rounded).
+     Exempt: giant titles and the ring in solid pink, TALK chartreuse.
+   ivory (ground #F9EBD7, plate #F1E1C9, ink #1A1410; dominant emerald
+   #046A38, accent vermilion #E34222):
+     ink 15.54 ground · 14.20 plate · ink 82% 9.41 · muted #5E5248 6.44
+       ground · 5.89 plate · ink 50% (field rule, not text) 3.32
+     emerald text (quiet H2 lines, H1 line 2, hover text) 5.73 ground ·
+       5.24 plate
+     vermilion on ivory 3.53: rules, underlines, marker squares, chip
+       edges, plus icons, the cursor ring, and text only from 24px (the
+       metric figures, TALK). Eyebrows and ledger prices stay ink/muted.
+     vermilion card #E34222: figure ivory 3.53 (display, >= 52px) ·
+       small words #0D0907 4.79 (#1A1410 would be 4.40) · chip #0D0907
+       on ivory 17+, chip edge ivory 3.53
+     order pill and "Open →" label: #0D0907 on vermilion 4.79 (label has
+       a 2px ivory ring on the card; pill square ivory)
+     price plate #026132: ivory 6.49 · ivory 90% (note) 5.57
+     Panels: hero #046737 (left-edge tone; the 21:9 frame's film fades
+       into it) / #056F3C on phones, cairn #056F3C, parcel #026132,
+       arches wall #E14729; the cream still stays feathered (its edges
+       are the ivory ground).
+     Lines: emerald 30% (sections, rows) and 55% (tool cards, ladder).
+     Exempt: giant titles and the ring in solid emerald, TALK vermilion.
+   --------------------------------------------------------------- */
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-paper: #f6f4ef;
+  --color-plate: #edeae3;
+  --color-charcoal: #1f1f1e;
+  --color-ink: #111110;
+  --color-ink-2: rgb(17 17 16 / 0.82);
+  --color-muted: #6a665f;
+  --color-line: rgb(17 17 16 / 0.12);
+  --color-line-2: rgb(17 17 16 / 0.22);
+  --color-control: rgb(17 17 16 / 0.5);
+  --color-vermilion: #c2381c;
+
+  /* Direction C colour worlds (sampled; see the contrast note above). */
+  --color-night: #161a1a;
+  --color-clay: #bb562d;
+  --color-clay-floor: #d27346;
+  --color-clay-ink: #1e0b05;
+  --color-cream: #e9e2d1;
+  /* v2: the parcel film's own ground (plate behind it on Prices). */
+  --color-night-plate: #101616;
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.6;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.5;
+
+  --radius-*: initial;
+  --radius-panel: 4px;
+  --radius-control: 2px;
+  --radius-chip: 2px;
+
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+
+  --font-display: var(--font-inter-tight), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-garamond), Garamond, "Times New Roman", serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --font-condensed: var(--font-archivo), "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+
+  --ease-ui: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-film: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* Spacing: the 4pt grid (the client's rule). Every padding, margin, gap,
+   offset and spacer is a multiple of 4px. --space-N is N x 4px, the same
+   numbering as Tailwind's own utilities (p-6 = --space-6 = 24px), so a
+   class and a CSS rule read alike. Strokes (1px hairlines, 2px rules and
+   outlines), radii, type sizes, line-heights and letter-spacing are not
+   spacing. Exceptions derived from media or type geometry (vw/em/%):
+   docs/DECISIONS.md, "Spacing: 4pt grid". tests/spacing.spec.ts holds it. */
+@theme static {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-18: 72px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-28: 112px;
+  --space-32: 128px;
+  --space-40: 160px;
+}
+
+:root {
+  color-scheme: light;
+  /* Page margin: 20 / 40 / 80px. At 1440 the content is 1280px wide, the
+     comp's grid (col 5 starts at 514.67px). */
+  --margin: 20px;
+  --gap: 16px;
+  /* The drawn sample store's own palette (restored Oatleaf storefront);
+     illustration colours only, used by the screenshot script. */
+  --store-sand: #c2a58c;
+  --store-moss: #5f6f52;
+  --store-clay: #c6613f;
+  --store-teal: #1f5c63;
+}
+@media (min-width: 48rem) {
+  :root {
+    --margin: 40px;
+    --gap: 24px;
+  }
+}
+@media (min-width: 90rem) {
+  :root {
+    --margin: 80px;
+  }
+}
+@media (min-width: 64rem) {
+  :root {
+    --text-base: 1.125rem;
+  }
+}
+
+html {
+  scroll-padding-top: 24px;
+  background: var(--color-paper);
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 4px;
+}
+
+/* The ring around a teardown card sits on the page ground, outside the
+   card's own colour scope (in noir the card text is the ground colour). */
+.work-card:focus-visible {
+  outline-color: var(--ring-ground, var(--color-ink));
+}
+
+/* Dark scope: the charcoal plate in the hero, the metrics band. */
+.on-dark {
+  --color-ink: #f6f4ef;
+  --color-ink-2: rgb(246 244 239 / 0.74);
+  --color-muted: rgb(246 244 239 / 0.6);
+  --color-line: rgb(246 244 239 / 0.14);
+  --color-line-2: rgb(246 244 239 / 0.26);
+  --color-control: rgb(246 244 239 / 0.4);
+  background: var(--color-charcoal);
+  color: var(--color-ink);
+}
+.on-dark :focus-visible {
+  outline-color: var(--color-paper);
+}
+
+/* Direction C worlds. `.tone-ink` only swaps the text tokens (the nav
+   laid over the hero film); `.on-ink` also paints the night ground. */
+.tone-ink,
+.on-ink {
+  --color-ink: var(--night-ink);
+  --color-ink-2: var(--night-ink-2);
+  --color-muted: var(--night-muted);
+  --color-line: var(--night-line);
+  --color-line-2: var(--night-line-2);
+  --color-control: var(--night-control);
+  --color-vermilion: var(--night-accent);
+  color: var(--color-ink);
+}
+.on-ink {
+  background: var(--color-night);
+}
+.tone-ink :focus-visible,
+.on-ink :focus-visible {
+  outline-color: var(--night-ink);
+}
+.on-ink ::selection,
+.tone-ink ::selection {
+  background: var(--night-ink);
+  color: var(--color-night);
+}
+
+/* Clay: every text sits on the floor tone; the wall tone (--color-clay)
+   is only the band's backdrop (see .gates-band). */
+.on-clay {
+  --color-ink: var(--clay-text);
+  --color-ink-2: var(--clay-text-2);
+  --color-muted: var(--clay-muted);
+  --color-line: var(--clay-line);
+  --color-line-2: var(--clay-line-2);
+  --color-control: var(--clay-control);
+  --color-vermilion: var(--clay-accent);
+  background: var(--color-clay-floor);
+  color: var(--color-ink);
+}
+.on-clay ::selection {
+  background: var(--color-clay-ink);
+  color: var(--color-clay-floor);
+}
+
+.on-cream {
+  --color-ink: var(--cream-ink);
+  --color-ink-2: var(--cream-ink-2);
+  --color-muted: var(--cream-muted);
+  --color-line: var(--cream-line);
+  --color-line-2: var(--cream-line-2);
+  --color-control: var(--cream-control);
+  --color-vermilion: var(--cream-accent);
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+/* ---------------------------------------------------------------
+   Build-time palettes. layout.tsx sets html[data-palette] from
+   NEXT_PUBLIC_PALETTE (clay | noir | ivory, default clay). The @theme
+   tokens above are clay; noir and ivory override the same --color-*
+   properties on html, so every utility recolours. The scoped worlds
+   (.on-ink / .tone-ink, .on-clay, .on-cream) and the few derived tones
+   (scrims, fades, giant titles, ring, cursor pebble, card label) read
+   the palette-level variables below; on :root they hold clay's exact
+   values, so clay renders as before. Ratios are in the comment at the top.
+   --------------------------------------------------------------- */
+:root {
+  --paper-giant: rgb(17 17 16 / 0.22);
+  /* Night world: hero, metrics, close, price plate, nav over the hero. */
+  --night-ink: #f6f4ef;
+  --night-ink-2: rgb(246 244 239 / 0.74);
+  --night-muted: rgb(246 244 239 / 0.6);
+  --night-quiet: rgb(246 244 239 / 0.7);
+  --night-line: rgb(246 244 239 / 0.14);
+  --night-line-2: rgb(246 244 239 / 0.26);
+  --night-control: rgb(246 244 239 / 0.4);
+  --night-giant: rgb(246 244 239 / 0.38);
+  --night-accent: #c2381c;
+  --night-scrim: rgb(22 26 26 / 0.75);
+  /* Clay world: gates, teardown cards (text on the floor tone). */
+  --clay-text: #1e0b05;
+  --clay-text-2: rgb(30 11 5 / 0.9);
+  --clay-muted: rgb(30 11 5 / 0.85);
+  --clay-line: rgb(30 11 5 / 0.2);
+  --clay-line-2: rgb(30 11 5 / 0.32);
+  --clay-control: rgb(30 11 5 / 0.55);
+  --clay-giant: rgb(30 11 5 / 0.45);
+  --clay-ring-back: rgb(30 11 5 / 0.24);
+  --clay-accent: #c2381c;
+  --clay-pill-dot: #c2381c;
+  --clay-floor-60: rgb(210 115 70 / 0.6);
+  --clay-floor-0: rgb(210 115 70 / 0);
+  /* Cream world: studio. */
+  --cream-ink: #111110;
+  --cream-ink-2: rgb(17 17 16 / 0.82);
+  --cream-muted: #5c5852;
+  --cream-line: rgb(17 17 16 / 0.14);
+  --cream-line-2: rgb(17 17 16 / 0.22);
+  --cream-control: rgb(17 17 16 / 0.5);
+  --cream-accent: #c2381c;
+  --cream-giant: rgb(17 17 16 / 0.3);
+  /* Cursor pebble and the round "Open →" card label. */
+  --pebble-fill: #b86a45;
+  --pebble-image: url("/media/pebble-lens.jpg");
+  --label-ground: #111110;
+  --label-ink: #f6f4ef;
+}
+
+/* Palettes v2, "three colours per frame". Noir and ivory no longer give
+   each section its own colour world: every section sits on the one page
+   ground, the dominant colour carries the giant titles, the ring, the
+   quiet heading lines, the films and the cards, and the accent marks the
+   rules, underlines, figures and markers, so all three colours share
+   every frame. The world variables below keep their roles (text tones
+   inside .on-ink, .on-clay, .on-cream); the section grounds, panels and
+   per-palette component rules are at the end of this file ("Palettes v2").
+   --color-night / --color-clay / --color-night-plate are now the films'
+   sampled edge tones (the panels they sit in), --color-clay-floor the
+   teardown card ground. Ratios: the contrast note at the top. */
+
+/* Noir: jet black ground, hot pink dominant, chartreuse accent. */
+html[data-palette="noir"] {
+  color-scheme: dark;
+  --ring-ground: #f2f2f2;
+  --color-paper: #0b0b0b;
+  --color-plate: #151515;
+  --color-charcoal: #151515;
+  --color-ink: #f2f2f2;
+  --color-ink-2: rgb(242 242 242 / 0.82);
+  --color-muted: rgb(242 242 242 / 0.62);
+  --color-line: rgb(242 242 242 / 0.14);
+  --color-line-2: rgb(242 242 242 / 0.26);
+  --color-control: rgb(242 242 242 / 0.5);
+  --color-vermilion: #d4ff3f;
+  /* Film edge tones (ffmpeg area means): hero and cairn, parcel, the
+     arches' wall. The teardown cards are the dominant pink. */
+  --color-night: #131313;
+  --color-night-plate: #0a0a0a;
+  --color-clay: #fc33ab;
+  --color-clay-floor: #ff2dab;
+  --color-clay-ink: #0b0b0b;
+  --color-cream: #0b0b0b;
+
+  --dominant: #ff2dab;
+  --on-dominant: #0b0b0b;
+  --on-accent: #0b0b0b;
+  --hover-tint: rgb(255 45 171 / 0.16);
+
+  --paper-giant: #ff2dab;
+  --night-ink: #f2f2f2;
+  --night-ink-2: rgb(242 242 242 / 0.74);
+  --night-muted: rgb(242 242 242 / 0.6);
+  --night-quiet: #ff2dab;
+  --night-line: rgb(242 242 242 / 0.14);
+  --night-line-2: rgb(242 242 242 / 0.26);
+  --night-control: rgb(242 242 242 / 0.4);
+  --night-giant: #ff2dab;
+  --night-accent: #d4ff3f;
+  --night-scrim: rgb(19 19 19 / 0.75);
+  /* The gates section is black now; its words are the page's. */
+  --clay-text: #f2f2f2;
+  --clay-text-2: rgb(242 242 242 / 0.82);
+  --clay-muted: rgb(242 242 242 / 0.62);
+  --clay-line: rgb(242 242 242 / 0.14);
+  --clay-line-2: rgb(242 242 242 / 0.26);
+  --clay-control: rgb(242 242 242 / 0.4);
+  --clay-giant: #ff2dab;
+  --clay-ring-back: rgb(255 45 171 / 0.3);
+  --clay-accent: #d4ff3f;
+  --clay-pill-dot: #ff2dab;
+  --clay-floor-60: rgb(255 45 171 / 0.6);
+  --clay-floor-0: rgb(255 45 171 / 0);
+  --cream-ink: #f2f2f2;
+  --cream-ink-2: rgb(242 242 242 / 0.82);
+  --cream-muted: rgb(242 242 242 / 0.62);
+  --cream-line: rgb(242 242 242 / 0.14);
+  --cream-line-2: rgb(242 242 242 / 0.26);
+  --cream-control: rgb(242 242 242 / 0.5);
+  --cream-accent: #d4ff3f;
+  --cream-giant: #ff2dab;
+  --pebble-fill: #fe22a6;
+  --pebble-image: url("/media/noir/pebble-lens.jpg");
+  --label-ground: #0b0b0b;
+  --label-ink: #d4ff3f;
+}
+
+/* Ivory: warm ivory ground, emerald dominant, vermilion accent. */
+html[data-palette="ivory"] {
+  --color-paper: #f9ebd7;
+  --color-plate: #f1e1c9;
+  --color-charcoal: #1a1410;
+  --color-ink: #1a1410;
+  --color-ink-2: rgb(26 20 16 / 0.82);
+  --color-muted: #5e5248;
+  --color-line: rgb(4 106 56 / 0.3);
+  --color-line-2: rgb(4 106 56 / 0.55);
+  --color-control: rgb(26 20 16 / 0.5);
+  --color-vermilion: #e34222;
+  /* Film edge tones: hero and cairn (emerald), parcel (deep emerald),
+     the arches' wall (vermilion). The cards are the brief's vermilion. */
+  --color-night: #056f3c;
+  --color-night-plate: #026132;
+  --color-clay: #e14729;
+  --color-clay-floor: #e34222;
+  --color-clay-ink: #0d0907;
+  --color-cream: #f9ebd7;
+
+  --dominant: #046a38;
+  --on-dominant: #f9ebd7;
+  /* Small text on vermilion: #1A1410 is 4.40 there, so a deeper ink. */
+  --on-accent: #0d0907;
+  --hover-tint: rgb(4 106 56 / 0.1);
+
+  --paper-giant: #046a38;
+  /* The hero, metrics and close are ivory now; their words are ink. */
+  --night-ink: #1a1410;
+  --night-ink-2: rgb(26 20 16 / 0.82);
+  --night-muted: #5e5248;
+  --night-quiet: #046a38;
+  --night-line: rgb(4 106 56 / 0.3);
+  --night-line-2: rgb(4 106 56 / 0.55);
+  --night-control: rgb(26 20 16 / 0.5);
+  --night-giant: #046a38;
+  --night-accent: #e34222;
+  --night-scrim: transparent;
+  --clay-text: #1a1410;
+  --clay-text-2: rgb(26 20 16 / 0.82);
+  --clay-muted: #5e5248;
+  --clay-line: rgb(4 106 56 / 0.3);
+  --clay-line-2: rgb(4 106 56 / 0.55);
+  --clay-control: rgb(26 20 16 / 0.5);
+  --clay-giant: #046a38;
+  --clay-ring-back: rgb(4 106 56 / 0.24);
+  --clay-accent: #e34222;
+  --clay-pill-dot: #f9ebd7;
+  --clay-floor-60: rgb(227 66 34 / 0.6);
+  --clay-floor-0: rgb(227 66 34 / 0);
+  --cream-ink: #1a1410;
+  --cream-ink-2: rgb(26 20 16 / 0.82);
+  --cream-muted: #5e5248;
+  --cream-line: rgb(4 106 56 / 0.3);
+  --cream-line-2: rgb(4 106 56 / 0.55);
+  --cream-control: rgb(26 20 16 / 0.5);
+  --cream-accent: #e34222;
+  --cream-giant: #046a38;
+  --pebble-fill: #dd3d1d;
+  --pebble-image: url("/media/ivory/pebble-lens.jpg");
+  --label-ground: #e34222;
+  --label-ink: #0d0907;
+}
+
+/* The hero's quieter second H1 line and the order marker's square read
+   the palette (the hero sets the clay value as a utility too). */
+.hero .rise-line + .rise-line {
+  color: var(--night-quiet);
+}
+.marker.bg-clay-ink::before {
+  background: var(--clay-pill-dot);
+}
+
+@layer base {
+  /* Every control shows the hand (Tailwind's preflight resets buttons to
+     the arrow) and eases its hover in 200ms; utilities still override. */
+  :where(button:not(:disabled), summary, [role="button"], label[for], select, input[type="submit"]) {
+    cursor: pointer;
+  }
+  :where(a[href], button, summary, input, select, textarea) {
+    transition-property: color, background-color, border-color, text-decoration-color, text-underline-offset, opacity;
+    transition-duration: 200ms;
+    transition-timing-function: var(--ease-ui);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :where(a[href], button, summary, input, select, textarea) {
+      transition-duration: 0ms;
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* The one page width. */
+  .wrap {
+    width: min(1280px, 100% - 2 * var(--margin));
+    margin-inline: auto;
+  }
+
+  /* The 12-column grid every section hangs on (24px gutters). Below
+     48rem it is still 12 columns with 16px gutters; blocks span all 12. */
+  .grid12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
+
+  /* Section rhythm: 72 / 96 / 128px, hairline between sections. */
+  .sec > .wrap {
+    padding-block: var(--space-18);
+  }
+  @media (min-width: 48rem) {
+    .sec > .wrap {
+      padding-block: var(--space-24);
+    }
+  }
+  @media (min-width: 64rem) {
+    .sec > .wrap {
+      padding-block: var(--space-32);
+    }
+  }
+  .sec + .sec > .wrap {
+    border-top: 1px solid var(--color-line);
+  }
+
+  /* Mono label, like an instrument marking: 12px, muted, set in sentence
+     case with the comp's 0.02em tracking. */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+    color: var(--color-muted);
+  }
+
+  .type-display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .type-h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 4.6vw, 4rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .type-h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.875rem, 3.05vw, 2.75rem);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .type-h3 {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+
+  /* The muted second sentence of a two-tone heading. */
+  .h-quiet {
+    color: var(--color-muted);
+  }
+
+  /* Garamond: the editorial counter-voice. */
+  .lede,
+  .lead {
+    font-family: var(--font-serif);
+    font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+    line-height: 1.5;
+    color: var(--color-ink-2);
+    max-width: 40em;
+  }
+
+  .measure {
+    max-width: 60ch;
+  }
+
+  /* Figures: Plex Mono 400, tabular. */
+  .figure {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: clamp(4rem, 8.5vw, 7.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Link with the 2px vermilion underline. */
+  .ulink,
+  .text-link {
+    color: var(--color-ink);
+    font-weight: 500;
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-vermilion);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+    transition: text-underline-offset 200ms var(--ease-ui);
+  }
+  .ulink:hover,
+  .text-link:hover {
+    text-underline-offset: 4px;
+  }
+
+  /* The single marker: an 8px vermilion square before a mono label. */
+  .marker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+  }
+  .marker::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    background: var(--color-vermilion);
+  }
+
+  /* Buttons for inner pages: square (2px), ink fill or ink hairline. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius-control);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition:
+      background-color 200ms var(--ease-ui),
+      color 200ms var(--ease-ui);
+  }
+  .btn-primary {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--color-ink);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-ink);
+  }
+  .btn-ghost:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  /* Hairline input: a bottom rule only (ink 50%, 3.5:1 on paper). */
+  .field {
+    min-height: 2.75rem;
+    width: 100%;
+    padding-inline: 0;
+    border: 0;
+    border-bottom: 1px solid var(--color-control);
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-ink);
+    font-size: 1rem;
+    transition: border-color 200ms var(--ease-ui);
+  }
+  .field::placeholder {
+    color: var(--color-muted);
+  }
+  .field:focus-visible {
+    outline: none;
+    border-bottom-color: var(--color-ink);
+    box-shadow: 0 1px 0 0 var(--color-ink);
+  }
+
+  /* Hairline panel for inner pages (no fill, no shadow, 4px). */
+  .panel {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+  }
+
+  .page-head {
+    padding-top: 3rem;
+    padding-bottom: 3.5rem;
+  }
+  .page-section {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+  @media (min-width: 48rem) {
+    .page-head {
+      padding-top: 5rem;
+      padding-bottom: 4.5rem;
+    }
+    .page-section {
+      padding-top: 7rem;
+      padding-bottom: 7rem;
+    }
+  }
+
+  /* Sample marker: mono, hairline, 2px. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--color-line-2);
+    border-radius: var(--radius-chip);
+    min-height: 24px;
+    padding: 0 8px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: var(--color-ink-2);
+  }
+}
+
+/* ---------------------------------------------------------------
+   Direction C: the hero film and the gates band.
+   --------------------------------------------------------------- */
+
+/* Display size for the hero H1 (Inter Tight 500). */
+.type-hero {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 7.5rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+/* Hero. Portrait and narrow screens: the film is a band under the nav
+   (4:3 on phones, trimmed from the left, which keeps all three pebbles and
+   the corner mark; 16:9 from 768px) and the words sit below it on night,
+   so the loop is never cropped to a sliver. Landscape from 768px: the film fills the section. The
+   section is never wider than 16:9 (min-height grows with the width), so
+   object-fit: cover only trims the sides, and it is anchored right and
+   bottom, so the AI mark in the clip's bottom-right corner stays in view. */
+.hero {
+  --nav-h: 72px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: hidden;
+}
+.hero-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-top: var(--nav-h);
+}
+.hero-media > img,
+.hero-media > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 100%;
+}
+/* The clips carry up to 5 encoder rows (near-black, then a light seam)
+   at their top and bottom edges (every frame of gates, the crossfade
+   frames of hero). The <video> box is made 6/720 of the frame taller at
+   each end so those rows fall outside the overflow; nothing else of the
+   frame is lost (the AI mark sits about 20 rows up from the bottom). The
+   poster stills have no such rows. */
+.hero-media > video {
+  top: -0.85%;
+  height: 101.7%;
+}
+.hero-copy {
+  position: relative;
+  margin-top: auto;
+}
+.hero-scrim {
+  display: none;
+}
+@media (min-width: 48rem) {
+  .hero {
+    --nav-h: 96px;
+    min-height: 100vh;
+  }
+  .hero-media {
+    aspect-ratio: 16 / 9;
+  }
+}
+@media (min-width: 48rem) and (min-aspect-ratio: 5 / 4) {
+  .hero {
+    min-height: max(100vh, 56.25vw);
+  }
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    aspect-ratio: auto;
+  }
+  /* Behind the words only: night 75% from the bottom up to a third of
+     the frame, clear by three quarters; masked off to the right so the
+     right third of the film (and the AI mark in its corner) stays clear. */
+  .hero-scrim {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(to top, var(--night-scrim) 0%, var(--night-scrim) 30%, transparent 78%);
+    mask-image: linear-gradient(to right, #000 0%, #000 50%, transparent 80%);
+  }
+}
+
+/* Gates band: full bleed, 16:9 up to 72vh, cropped from the top only.
+   The film is scaled by the width, so 6 edge rows are 6/1280 of the
+   width tall. A fade from the floor tone (the section ground above) over
+   the top quarter melts the clip's vignetted top edge into the section
+   (empty wall only, far from the AI mark in the bottom-right corner). */
+.gates-band {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 72vh;
+  overflow: hidden;
+  background: var(--color-clay);
+}
+.gates-band > img,
+.gates-band > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+.gates-band > video {
+  top: -0.47vw;
+  height: calc(100% + 0.94vw);
+}
+.gates-band::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 28%;
+  background: linear-gradient(to bottom, var(--color-clay-floor), var(--clay-floor-60) 30%, transparent);
+  pointer-events: none;
+}
+
+/* Studio still: its border is not flat (left #F5F2E6, right #D4C7B1), so
+   its edges are feathered into the cream ground: 10% at the top and left
+   (empty floor and wall), 3% at the right and bottom, which stops well
+   short of the AI mark (about 7% in from the right, 12% up from the
+   bottom). The mark itself is never masked. */
+.feather {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 10%, #000 97%, transparent),
+    linear-gradient(to bottom, transparent, #000 10%, #000 97%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 10%, #000 97%, transparent),
+    linear-gradient(to bottom, transparent, #000 10%, #000 97%, transparent);
+  mask-composite: intersect;
+}
+
+/* Inner-page headings kept their accent spans; in this register the
+   accent is not a type change. */
+.accent-word {
+  font: inherit;
+  color: inherit;
+}
+
+/* ---------------------------------------------------------------
+   Motion. One signature (the H1 lines rise), the gates hairline draws,
+   the figures count; UI transitions are 0.1 to 0.3s. Reduced motion:
+   everything static.
+   --------------------------------------------------------------- */
+
+/* Hero H1: each line rises 12px and fades in, 0.7s quart in-out, 60ms
+   apart. Pure CSS, so it starts with the first paint, no JS needed. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.rise-line {
+  display: block;
+  animation: rise 700ms var(--ease-film) both;
+  animation-delay: calc(var(--i, 0) * 60ms + 80ms);
+}
+
+/* A hairline that draws left to right over 1.4s once its section is in
+   view. Visible by default (no JS); armed only by script, below the fold. */
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.draw-line {
+  height: 1px;
+  background: var(--color-ink);
+  transform-origin: 0 50%;
+}
+[data-armed] .draw-line {
+  transform: scaleX(0);
+}
+[data-armed][data-in] .draw-line {
+  animation: draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.15s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-line,
+  [data-armed][data-in] .draw-line {
+    animation: none;
+  }
+  [data-armed] .draw-line {
+    transform: none;
+  }
+  .ulink,
+  .text-link,
+  .btn,
+  .field {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Direction C v2, "weight": giant condensed titles, rising sections,
+   the ring of type, cursor details, teardown cards, the price plate.
+   --------------------------------------------------------------- */
+
+/* One giant decorative word per section (aria-hidden; the H2 under it is
+   the heading). Archivo 800 at 66% width. Each world sets its own muted
+   tone; these are decoration and exempt from the 4.5:1 rule. */
+:root {
+  --giant-ink: var(--paper-giant);
+}
+.on-ink {
+  --giant-ink: var(--night-giant);
+}
+.on-clay {
+  --giant-ink: var(--clay-giant);
+}
+.on-cream {
+  --giant-ink: var(--cream-giant);
+}
+/* Archivo is applied only after load ([data-late-fonts], LateFonts.tsx);
+   until then the narrow system fallback stands in, below the fold. */
+.type-giant {
+  font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+}
+[data-late-fonts] .type-giant {
+  font-family: var(--font-condensed);
+}
+.type-giant {
+  font-stretch: 66%;
+  font-variation-settings: "wdth" 66;
+  font-weight: 800;
+  font-size: clamp(4.5rem, 13vw, 13rem);
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--giant-ink);
+  overflow-wrap: normal;
+  user-select: none;
+  /* The parallax shifts the word ±40px; the section clips nothing. */
+}
+/* LET'S on the left, TALK on the right, on one row; stacked on phones. */
+.close-giant > span {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 0.25em;
+  column-gap: round(0.25em, 4px);
+}
+@media (max-width: 47.99rem) {
+  .close-giant > span {
+    flex-direction: column;
+  }
+}
+
+/* Sections rise 24px and fade in once (Rise.tsx); giant word first, body
+   120 ms a step later. */
+[data-rise] {
+  transition:
+    opacity 800ms var(--ease-ui),
+    transform 800ms var(--ease-ui);
+  transition-delay: calc(var(--rise-step, 0) * 120ms);
+}
+[data-rise="armed"] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+}
+
+/* The pebble that follows a fine pointer over the gates section. The
+   still is cropped to a circle around the pebble with the glass. */
+.cursor-pebble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-radius: 50%;
+  border: 1px solid var(--clay-line-2);
+  background: var(--pebble-fill) var(--pebble-image) no-repeat;
+  background-size: 210px 118px;
+  background-position: -78px -38px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms var(--ease-ui);
+}
+.cursor-pebble[data-on] {
+  opacity: 1;
+}
+
+/* Teardown cards (WorkCard.tsx): 4:3 on the clay floor tone. */
+.work-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 4 / 3;
+  padding: var(--space-6);
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  isolation: isolate;
+  transition: transform 300ms var(--ease-ui);
+}
+.work-card-still {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Anchored right and bottom: cover trims only the left of the 16:9
+     still, so the AI mark in its bottom-right corner stays whole. */
+  object-position: 100% 100%;
+  opacity: 0;
+  transition: opacity 400ms var(--ease-ui);
+}
+/* Floor-tone scrims behind the words, sized by the words themselves:
+   solid behind the figure, period and chip row, and behind the title,
+   each fading out over 44-48px toward the pebble. The title's scrim ends
+   72px past the text in a fade and the title stops at 58% of the card,
+   so the bottom-right corner (the AI mark) is never covered. */
+.work-card-top,
+.work-card-title {
+  position: relative;
+}
+.work-card-top::before,
+.work-card-title::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.work-card-top::before {
+  inset: -24px -24px -44px;
+  background: linear-gradient(to bottom, var(--color-clay-floor) calc(100% - 44px), var(--clay-floor-0));
+}
+.work-card-title::before {
+  inset: -48px -72px -24px -24px;
+  background: linear-gradient(to top, var(--color-clay-floor) calc(100% - 48px), var(--clay-floor-0));
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 72px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 72px), transparent);
+}
+.work-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.work-card-figure {
+  font-family: var(--font-mono);
+  font-size: clamp(3.25rem, 5.2vw, 5rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.work-card-title {
+  max-width: 58%;
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1.45vw, 1.375rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.work-card-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 88px;
+  height: 88px;
+  margin: -44px 0 0 -44px;
+  border-radius: 50%;
+  background: var(--label-ground);
+  color: var(--label-ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.5;
+  transition:
+    opacity 200ms var(--ease-ui),
+    scale 300ms var(--ease-ui);
+}
+@media (hover: hover) and (pointer: fine) {
+  .work-card {
+    cursor: none;
+  }
+  .work-card:hover,
+  .work-card:focus-visible {
+    transform: translateY(-4px);
+  }
+  .work-card:hover .work-card-still,
+  .work-card:focus-visible .work-card-still {
+    opacity: 1;
+  }
+  .work-card[data-hover] .work-card-label {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .work-card-still {
+    opacity: 0.6;
+  }
+}
+
+.cairn-film {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.cairn-film > img,
+.cairn-film > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Same encoder rows as the hero clip: three dark rows top and bottom. */
+.cairn-film > video {
+  top: -0.85%;
+  height: 101.7%;
+}
+/* The cairn's ground (#0D1110) is darker than night: its top and left
+   edges are feathered into the band. Right and bottom stay sharp, since
+   the AI mark ("Veo" under the sparkle) sits within 2% of those edges. */
+.cairn-film {
+  border-radius: var(--radius-panel);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 12%),
+    linear-gradient(to bottom, transparent, #000 12%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 12%),
+    linear-gradient(to bottom, transparent, #000 12%);
+  mask-composite: intersect;
+}
+
+/* FAQ: a drawn plus that turns 45° into an × when the row is open. */
+.faq-plus {
+  flex-shrink: 0;
+  color: var(--color-ink);
+  transition: transform 300ms var(--ease-ui);
+}
+.faq-row[open] .faq-plus {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-rise] {
+    transition: none;
+  }
+  .work-card,
+  .work-card-still,
+  .work-card-label,
+  .faq-plus,
+  .cursor-pebble {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Palettes v2: three colours per frame (noir and ivory only; clay never
+   matches these selectors). Every section on the page ground; films and
+   stills sit in rounded panels of their own sampled edge tone, so the
+   only rectangles are the intended panels; the dominant colour on the
+   giant titles, ring, quiet lines, cards and panels; the accent on rules,
+   underlines, figures, markers, chips, plus icons and the cursor ring.
+   `html:not([data-palette="clay"])` is both palettes.
+   --------------------------------------------------------------- */
+
+/* One ground for every section; the cards keep theirs. */
+html:not([data-palette="clay"]) .on-ink,
+html:not([data-palette="clay"]) .on-clay,
+html:not([data-palette="clay"]) .on-cream {
+  background: var(--color-paper);
+}
+html:not([data-palette="clay"]) .work-card.on-clay {
+  background: var(--color-clay-floor);
+}
+/* The mobile menu panel over the hero: the page ground. */
+html:not([data-palette="clay"]) header .bg-night {
+  background: var(--color-paper);
+}
+/* With one ground, a hairline between sections (on the grid, as .sec). */
+html:not([data-palette="clay"]) main > section + section > .wrap:first-child,
+html:not([data-palette="clay"]) #contact > .wrap {
+  border-top: 1px solid var(--color-line);
+}
+
+/* Dominant: quiet heading lines, the ring, tool cards, hovers. (The giant
+   titles read --*-giant, set to the dominant in the palette blocks.) */
+html:not([data-palette="clay"]) .h-quiet {
+  color: var(--dominant);
+}
+html:not([data-palette="clay"]) .tool-card {
+  border-color: var(--dominant);
+}
+html:not([data-palette="clay"]) .row-link:hover,
+html:not([data-palette="clay"]) .row-link:focus-visible {
+  background: var(--hover-tint);
+}
+html:not([data-palette="clay"]) .btn-primary:hover,
+html:not([data-palette="clay"]) .btn-ghost:hover {
+  border-color: var(--dominant);
+  background: var(--dominant);
+  color: var(--on-dominant);
+}
+html:not([data-palette="clay"]) header nav a:hover,
+html:not([data-palette="clay"]) footer nav a:hover {
+  color: var(--dominant);
+}
+
+/* Accent: TALK, the drawn hairline, metric figures, the order pill, the
+   chips, the FAQ plus, the cursor pebble's ring. */
+html:not([data-palette="clay"]) .close-giant > span > span + span {
+  color: var(--color-vermilion);
+}
+html:not([data-palette="clay"]) .draw-line {
+  background: var(--color-vermilion);
+}
+html:not([data-palette="clay"]) .faq-plus {
+  color: var(--color-vermilion);
+}
+html:not([data-palette="clay"]) #read .figure {
+  color: var(--color-vermilion);
+}
+html:not([data-palette="clay"]) .order-pill {
+  background: var(--color-vermilion);
+  color: var(--on-accent);
+}
+html:not([data-palette="clay"]) .chip {
+  border-color: var(--color-vermilion);
+}
+html:not([data-palette="clay"]) .cursor-pebble {
+  border: 2px solid var(--color-vermilion);
+}
+
+/* Films in panels of their own edge tone. Gates: inset to the grid,
+   rounded, on the wall tone; the top fade melts into the wall, not the
+   page. Cairn: a rounded panel, no feathering (its ground would show
+   as a halo on the page ground), inset on phones too. */
+html:not([data-palette="clay"]) .gates-band {
+  width: min(1280px, 100% - 2 * var(--margin));
+  margin-inline: auto;
+  border-radius: var(--radius-panel);
+}
+html:not([data-palette="clay"]) .gates-band::after {
+  background: linear-gradient(to bottom, var(--color-clay), transparent);
+}
+html:not([data-palette="clay"]) .cairn-film {
+  margin-inline: 0;
+  border-radius: var(--radius-panel);
+  background: var(--color-night);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* Noir: chartreuse eyebrows (17.04 on black) and live marker. */
+html[data-palette="noir"] .eyebrow,
+html[data-palette="noir"] #read .marker,
+html[data-palette="noir"] .chip {
+  color: var(--color-vermilion);
+}
+/* Pink cards, black words; the Sample chip is a chartreuse chip with
+   black text and a black edge (chartreuse on pink is 2.92, below 3). */
+html[data-palette="noir"] .work-card {
+  --color-ink: #0b0b0b;
+  --color-ink-2: rgb(11 11 11 / 0.9);
+  --color-muted: rgb(11 11 11 / 0.85);
+  color: var(--color-ink);
+}
+html[data-palette="noir"] .work-card .chip {
+  border-color: #0b0b0b;
+  background: #d4ff3f;
+  color: #0b0b0b;
+}
+/* The pink studio still is a rounded panel on black (no feather), inset
+   on phones as well. */
+html[data-palette="noir"] #studio img.feather {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+@media (max-width: 47.99rem) {
+  html[data-palette="noir"] #studio img.feather {
+    width: 100%;
+    margin-inline: 0;
+    border-radius: var(--radius-panel);
+  }
+}
+
+/* Vermilion cards: the figure in ivory (display size, 3.53), the small
+   words in deep ink (4.79), the chip an ivory chip. */
+html[data-palette="ivory"] .work-card {
+  --color-ink: #0d0907;
+  --color-ink-2: #0d0907;
+  --color-muted: #0d0907;
+  color: var(--color-ink);
+}
+html[data-palette="ivory"] .work-card-figure {
+  color: #f9ebd7;
+}
+html[data-palette="ivory"] .work-card .chip {
+  border-color: #f9ebd7;
+  background: #f9ebd7;
+}
+/* The "Open →" label is vermilion on a vermilion card: an ivory ring. */
+html[data-palette="ivory"] .work-card-label {
+  border: 2px solid #f9ebd7;
+}
