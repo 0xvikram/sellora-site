@@ -9,7 +9,7 @@ import { TopLink } from "./TopLink";
 /**
  * The ivory footer, on the deep ink ground: three columns (Explore, Talk
  * to us with the email, Book a call and the live studio clock, Elsewhere),
- * the giant "Sellora" with its pebble, and the bottom row. Its links
+ * the giant "Pebblon" with its pebble, and the bottom row. Its links
  * ([data-fall]) drop onto the word when a mouse hovers them
  * (FallingLinks.tsx). Styles: ivory-poster.css, "Footer". `explore`
  * replaces the Explore links (the minimal demos point them at their own

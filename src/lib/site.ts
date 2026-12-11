@@ -3,13 +3,13 @@ import { mediaSrc } from "./media";
 // Everything a founder may want to change lives in this file:
 // the name, the contact links, the services and page copy.
 
-export const SITE_NAME = "Sellora";
-export const SITE_URL = "https://sellora.example"; // PLACEHOLDER: real domain not bought yet.
+export const SITE_NAME = "Pebblon";
+export const SITE_URL = "https://pebblon.com"; // PLACEHOLDER: domain not bought yet.
 export const SITE_TAGLINE =
   "AI creative, AI-search visibility, retention and automation for online stores. Every job is scoped in writing before it starts. Start by pasting your store address.";
 
 // PLACEHOLDER: dummy inbox until the real one exists.
-export const CONTACT_EMAIL = "hello@sellora.example";
+export const CONTACT_EMAIL = "hello@pebblon.com";
 // PLACEHOLDER: replace with the real booking link (Cal.com or similar).
 export const BOOKING_URL = "#contact";
 
@@ -36,7 +36,7 @@ export const HERO_NAV = [
 ];
 
 /** Ivory home: the hero H1, two lines (placeholder copy; the client rewrites it). */
-export const IVORY_HERO_TITLE: [string, string] = ["We are", "Sellora."];
+export const IVORY_HERO_TITLE: [string, string] = ["We are", "Pebblon."];
 
 // Ivory footer, "Explore": the home page's sections.
 export const FOOTER_EXPLORE = [
@@ -49,9 +49,9 @@ export const FOOTER_EXPLORE = [
 // Ivory footer, "Elsewhere". TODO: PLACEHOLDER profiles until the real
 // accounts exist; replace each href.
 export const SOCIAL_LINKS = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/sellora-placeholder" },
-  { label: "Instagram", href: "https://www.instagram.com/sellora.placeholder" },
-  { label: "X", href: "https://x.com/sellora_placeholder" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/pebblon-placeholder" },
+  { label: "Instagram", href: "https://www.instagram.com/pebblon.placeholder" },
+  { label: "X", href: "https://x.com/pebblon_placeholder" },
 ];
 
 // The studio's hours for the footer clock: Mon-Fri 10:00-19:00 in Delhi
@@ -71,7 +71,7 @@ export const REVIEWS = [
   { name: "Alex Morgan", quote: "The workflows are smooth and practical. They save us real time, every day." },
   {
     name: "James Carter",
-    quote: "The Sellora team understood the vision quickly, and turned it into something that makes everyday operations easier.",
+    quote: "The Pebblon team understood the vision quickly, and turned it into something that makes everyday operations easier.",
   },
   {
     name: "Sophie Bennett",
@@ -87,7 +87,7 @@ export const REVIEWS = [
   },
   {
     name: "Liam Parker",
-    quote: "Clear communication, thoughtful execution, a genuine focus on efficiency. The Sellora team made the whole thing straightforward.",
+    quote: "Clear communication, thoughtful execution, a genuine focus on efficiency. The Pebblon team made the whole thing straightforward.",
   },
 ] as const;
 

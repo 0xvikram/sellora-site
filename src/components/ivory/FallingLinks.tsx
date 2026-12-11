@@ -6,7 +6,7 @@ import { prefersReducedMotion } from "@/lib/motion";
 /*
  * The footer's falling links (ivory, fine pointers only, never under
  * reduced motion). Hovering a footer link marked [data-fall] with a mouse
- * detaches it as a chip that drops onto the giant "Sellora" and lands on
+ * detaches it as a chip that drops onto the giant "Pebblon" and lands on
  * the letters' top contour, or on links that fell before. The fallen chip
  * is a real link (same href); the link's own slot stays, outlined dashed,
  * and stays clickable, so nothing shifts. Each link falls once until
@@ -104,7 +104,7 @@ export function FallingLinks() {
       const fam = text ? getComputedStyle(text).fontFamily : "sans-serif";
       ctx.font = `800 1000px ${fam}`;
       (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = "-40px";
-      ctx.fillText("Sellora", 0, 0);
+      ctx.fillText("Pebblon", 0, 0);
       ctx.transform(PEBBLE.s, 0, 0, PEBBLE.s, PEBBLE.x, PEBBLE.y);
       ctx.fill(new Path2D(PEBBLE_BODY));
       const data = ctx.getImageData(0, 0, w, h).data;

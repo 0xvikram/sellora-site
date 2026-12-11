@@ -1,6 +1,6 @@
-# Sellora
+# Pebblon
 
-The Sellora site: one page, "Ink". Full-bleed sections take turns cream
+The Pebblon site: one page, "Ink". Full-bleed sections take turns cream
 and black, each with a short top-down film of the pebble characters, in
 three colours only: cream `#F4E0C6`, ink `#0D0907`, orange `#E34222`.
 

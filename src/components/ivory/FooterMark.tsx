@@ -5,7 +5,7 @@ import { prefersReducedMotion } from "@/lib/motion";
 import { FINE_POINTER, LERP } from "@/lib/pointer";
 
 /*
- * The footer's giant "Sellora": Figtree 800, -0.04em, in one SVG whose
+ * The footer's giant "Pebblon": Figtree 800, -0.04em, in one SVG whose
  * viewBox is the word's own ink box (measured: 2881 x 724 units at 1000,
  * the "S" from x 35 to 567), so it runs exactly edge to edge at any width
  * with nothing distorted, plus room above for the BrandMark pebble (ivory)
@@ -90,7 +90,7 @@ export function FooterMark() {
         </g>
       </g>
       <text x="0" y="0" fontSize="1000" letterSpacing="-40" className="ivf-word-text">
-        Sellora
+        Pebblon
       </text>
     </svg>
   );
