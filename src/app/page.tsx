@@ -41,6 +41,7 @@ function Scene({
   subject,
   shift = 22,
   tag = false,
+  once = false,
 }: {
   id: string;
   title: string;
@@ -52,6 +53,8 @@ function Scene({
   shift?: number;
   /** End the heading with the price-tag full stop. */
   tag?: boolean;
+  /** The film plays once and stops on its finished state (see Film). */
+  once?: boolean;
 }) {
   return (
     <div
@@ -63,7 +66,7 @@ function Scene({
         <Words text={title} />
         {tag ? <TagStop /> : null}
       </h2>
-      <Film name={film} alt={alt} />
+      <Film name={film} alt={alt} once={once} />
     </div>
   );
 }
@@ -129,7 +132,7 @@ export default function Home() {
         </section>
 
         <section id="d-work" aria-labelledby="work-title" className="c-sec c-cream">
-          <Scene id="work" title="Then we fix it." film="grid" side="left" subject={[9, 54]} alt="Seen from above: pebbles slide orange blocks into a grid of black tiles." />
+          <Scene id="work" title="Then we fix it." film="grid" once side="left" subject={[9, 54]} alt="Seen from above: pebbles slide orange blocks into a grid of black tiles." />
           <ol className="dm-wrap c-cards" data-rv="stagger">
             {TEARDOWNS.map((t) => (
               <li key={t.slug}>
@@ -144,14 +147,14 @@ export default function Home() {
         </section>
 
         <section id="d-studio" aria-labelledby="studio-title" className="c-sec c-ink">
-          <Scene id="studio" title="Professionals, start to finish." film="tower" side="right" subject={[52, 92]} alt="Seen from above, on black: pebbles stack orange cubes into a small tower." />
+          <Scene id="studio" title="Professionals, start to finish." film="tower" once side="right" subject={[52, 92]} alt="Seen from above, on black: pebbles stack orange cubes into a small tower." />
           <p className="dm-wrap c-line" data-rv="up">
             {STUDIO_LINE}
           </p>
         </section>
 
         <section id="d-services" aria-labelledby="services-title" className="c-sec c-cream">
-          <Scene id="services" title="What we fix" film="tools" side="left" subject={[10, 57]} alt="Seen from above: pebbles lift an orange magnifier, brush and wrench out of a black toolbox." />
+          <Scene id="services" title="What we fix" film="tools" once side="left" subject={[10, 57]} alt="Seen from above: pebbles lift an orange magnifier, brush and wrench out of a black toolbox." />
           <ol className="dm-wrap c-svc" data-rv="stagger">
             {SERVICES.map((s) => (
               <li key={s.id}>
@@ -163,7 +166,7 @@ export default function Home() {
         </section>
 
         <section id="d-reviews" aria-labelledby="reviews-title" className="c-sec c-ink c-pad">
-          <Scene id="reviews" title="Kind words" film="mail-ink" side="right" shift={14} subject={[32, 96]} alt="Seen from above, on black: pebbles post small orange heart notes into a black mailbox." />
+          <Scene id="reviews" title="Kind words" film="mail-ink" side="right" shift={14} subject={[42, 85]} alt="Seen from above, on black: two pebbles post orange heart notes through the slot on top of a black post box." />
           <div className="dm-wrap" data-rv="up">
             <ReviewsRotator reviews={REVIEWS} />
           </div>
@@ -181,7 +184,7 @@ export default function Home() {
         </section>
 
         <section id="d-contact" aria-labelledby="contact-title" className="c-sec c-ink c-pad c-close">
-          <Scene id="contact" title="Say hello" tag film="phone-ink" side="left" shift={14} subject={[4, 68]} alt="Seen from above, on black: one pebble talks on a black rotary phone with an orange cord while another waves." />
+          <Scene id="contact" title="Say hello" tag film="phone-ink" side="left" shift={14} subject={[4, 68]} alt="Seen from above, on black: one pebble chats on a black rotary phone with an orange coiled cord while another waves." />
           {/* The site's own brief (BriefForm), in the Ink colours (ink.css, "Ink brief"). */}
           <div className="dm-wrap c-brief" data-rv="up">
             <BriefForm />
