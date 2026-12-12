@@ -6,7 +6,7 @@ import { prefersReducedMotion } from "@/lib/motion";
 /*
  * The footer's falling links (ivory, fine pointers only, never under
  * reduced motion). Hovering a footer link marked [data-fall] with a mouse
- * detaches it as a chip that drops onto the giant "Pebblon" and lands on
+ * detaches it as a chip that drops onto the giant "Pebyx" and lands on
  * the letters' top contour, or on links that fell before. The fallen chip
  * is a real link (same href); the link's own slot stays, outlined dashed,
  * and stays clickable, so nothing shifts. Each link falls once until
@@ -33,7 +33,7 @@ const MAX_TILT = 12; // deg
 const PILE = 1.5; // chip heights above the letters
 const TONES = ["emerald", "vermilion", "ivory"] as const;
 // The wordmark's geometry (FooterMark.tsx): viewBox and the pebble.
-const VB = { x: 68, y: -1100, w: 3446, h: 1112 }; // +20 right: WebKit sets the text ~9 units wider than Chromium
+const VB = { x: 68, y: -1100, w: 2671, h: 1320 }; // FooterMark viewBox: Pebyx ink + the y descender
 const PEBBLE_BODY =
   "M236 96 C 318 92, 368 176, 366 276 C 364 372, 312 432, 236 432 C 160 432, 112 374, 112 282 C 112 182, 160 100, 236 96 Z";
 const PEBBLE = { x: 58, y: -1196.8, s: 1.15 };
@@ -104,7 +104,7 @@ export function FallingLinks() {
       const fam = text ? getComputedStyle(text).fontFamily : "sans-serif";
       ctx.font = `800 1000px ${fam}`;
       (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = "-40px";
-      ctx.fillText("Pebblon", 0, 0);
+      ctx.fillText("Pebyx", 0, 0);
       ctx.transform(PEBBLE.s, 0, 0, PEBBLE.s, PEBBLE.x, PEBBLE.y);
       ctx.fill(new Path2D(PEBBLE_BODY));
       const data = ctx.getImageData(0, 0, w, h).data;

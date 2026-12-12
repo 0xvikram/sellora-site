@@ -5,8 +5,8 @@ import { prefersReducedMotion } from "@/lib/motion";
 import { FINE_POINTER, LERP } from "@/lib/pointer";
 
 /*
- * The footer's giant "Pebblon": Figtree 800, -0.04em, in one SVG whose
- * viewBox is the word's own ink box (measured: 3426 x 712 units at 1000,
+ * The footer's giant "Pebyx": Figtree 800, -0.04em, in one SVG whose
+ * viewBox is the word's own ink box (measured in Chromium: ink 68..2731 x -700..212 at 1000; each letter has its own x (Figtree 800 advances, -40 tracking, kerning) because WebKit and Chromium space SVG letter-spacing differently;
  * the "P" from x 68 to 604), so it runs exactly edge to edge at any width
  * with nothing distorted, plus room above for the BrandMark pebble (ivory)
  * perched on the "P" with its tag. The pebble blinks every few seconds,
@@ -67,7 +67,7 @@ export function FooterMark() {
   }, []);
 
   return (
-    <svg ref={svgRef} className="ivf-word" viewBox="68 -1100 3446 1112" aria-hidden="true" focusable="false">
+    <svg ref={svgRef} className="ivf-word" viewBox="68 -1100 2671 1320" aria-hidden="true" focusable="false">
       <g className="ivf-pebble" transform={`translate(${PEBBLE.x} ${PEBBLE.y}) scale(${PEBBLE.s})`}>
         <path d="M150 300 C 112 330, 100 372, 104 410" fill="none" stroke="#F9EBD7" strokeWidth="16" strokeLinecap="round" />
         <path
@@ -89,8 +89,8 @@ export function FooterMark() {
           </g>
         </g>
       </g>
-      <text x="0" y="0" fontSize="1000" letterSpacing="-40" className="ivf-word-text">
-        Pebblon
+      <text x="0 574 1084 1644 2177" y="0" fontSize="1000" className="ivf-word-text">
+        Pebyx
       </text>
     </svg>
   );

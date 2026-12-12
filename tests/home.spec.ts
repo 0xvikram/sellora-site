@@ -353,7 +353,7 @@ test("home: heading words keep their spaces (desktop and phone)", async ({ page 
   }
 });
 
-test("home, phones: a space between “We are” and “Pebblon.”", async () => {
+test("home, phones: a space between “We are” and “Pebyx.”", async () => {
   const browser = await webkit.launch();
   for (const width of [360, 390, 430]) {
     const page = await browser.newPage({ viewport: { width, height: 844 }, isMobile: true });

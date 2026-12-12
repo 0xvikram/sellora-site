@@ -96,7 +96,7 @@ export default function Home() {
               </span>
               <span className="c-r">
                 <span className="c-in">
-                  Pebblon
+                  Pebyx
                   <TagStop />
                 </span>
               </span>

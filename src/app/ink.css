@@ -752,7 +752,7 @@ html:has(.dm) .ivc[data-tone] {
     inset: 0;
     z-index: 2;
     padding: 0;
-    /* Sized to the floor beside the table ("Pebblon." is ~3.9em). */
+    /* Sized to the floor beside the table ("Pebyx." is ~3.9em). */
     font-size: min(6.4cqw, 8.5rem, calc((50cqw - var(--half) - 2cqw - var(--dm-gutter)) / 3.9));
     pointer-events: none;
   }
