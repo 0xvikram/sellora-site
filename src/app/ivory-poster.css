@@ -18,7 +18,7 @@
    table dead centre; positions on it are fractions of the 16:9 frame
    (--wf/--hf: the frame's size, --fx/--fy: its offset; the hero is a
    size container). The H1's halves flank the top pebble on one
-   baseline (y 0.21 of the frame): "We are" ends at x 0.425, "Sellora."
+   baseline (y 0.21 of the frame): "We are" ends at x 0.425, "Pebyx."
    starts at x 0.59, sized to the floor right of it; the nav bottom left,
    the pause button and "Say hello" bottom right, 24px up. All of it
    clear of the table, the pebbles and their shadow
@@ -86,7 +86,7 @@ html[data-palette="ivory"] .ivh-line {
 html[data-palette="ivory"] .ivh-line-in {
   display: block;
 }
-/* "Sellora.": the full stop is the pebble's price tag (TagStop in
+/* "Pebyx.": the full stop is the pebble's price tag (TagStop in
    IvoryHero.tsx), pinned at its string's top, about 0.44em above the
    baseline down to 0.12em below it, inside the half's clip box
    (tag-* keyframes, so the load-in's ivh-* set stays words-only). It
@@ -295,7 +295,7 @@ html[data-palette="ivory"] .ivh-pause:hover {
     position: absolute;
     inset: 0;
     z-index: 2;
-    /* As large as the floor beside the table allows: "Sellora." (3.33em
+    /* As large as the floor beside the table allows: "Pebyx." (3.33em
        wide) right of it, "We are" (3.07em) left of it; at most 8.5rem. */
     font-size: min(
       8.5rem,
@@ -306,7 +306,7 @@ html[data-palette="ivory"] .ivh-pause:hover {
   }
   /* Both halves centred on the table's middle (y 0.5 of the frame), so
      they share one baseline: "We are" ends at x 0.295 (left of the dial
-     pebble), "Sellora." starts at x 0.745 (right of the lever pebble and
+     pebble), "Pebyx." starts at x 0.745 (right of the lever pebble and
      the table's shadow). */
   html[data-palette="ivory"] .ivh-line {
     position: absolute;
@@ -328,7 +328,7 @@ html[data-palette="ivory"] .ivh-pause:hover {
     z-index: 2;
   }
 }
-/* Where the cover crops the frame's sides so far that "Sellora." would be
+/* Where the cover crops the frame's sides so far that "Pebyx." would be
    under 64px right of the table (the floor there is narrower than about
    522px + 0.871 x the hero's height, in height bands; e.g. 1024 x 768):
    both halves stacked
@@ -953,7 +953,7 @@ html[data-palette="ivory"] .ivs-contact .ivs-after {
 /* ---- Footer ---------------------------------------------------------- */
 
 /* src/components/ivory/IvoryFooter.tsx, on the deep ink band: three
-   columns, the giant "Sellora" with its pebble, the bottom row. All words
+   columns, the giant "Pebyx" with its pebble, the bottom row. All words
    ivory #F9EBD7 on #0D0907 (16.6). Links are 44px tall. */
 html[data-palette="ivory"] .ivf {
   position: relative;

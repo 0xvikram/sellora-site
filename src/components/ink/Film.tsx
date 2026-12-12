@@ -4,11 +4,13 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
 
 /*
- * One minimal-demo film (src/app/demo): a top-down Flow loop on a flat
- * ground, graded so its edges are the section's own ground. Desktop
- * (64rem, landscape, motion allowed, no Save-Data) gets the video over
- * its poster; it mounts after page load and pauses off screen. Phones
- * and portrait screens get a 6:5 still (`<name>-phone.jpg`), no video.
+ * One film of the home page: a top-down Flow clip on a flat ground,
+ * graded so its edges are the section's own ground. Desktop (64rem,
+ * landscape, motion allowed, no Save-Data) gets the video over its
+ * poster; it mounts after page load and pauses off screen. Phones and
+ * portrait screens get a 6:5 still (`<name>-phone.jpg`), no video.
+ * Loops are cut from the clip itself, never cross-faded; a film whose
+ * work builds up (`once`) plays through once and stops on its last frame.
  */
 
 const DESKTOP_QUERY = "(min-width: 64rem) and (min-aspect-ratio: 5 / 4)";
@@ -33,6 +35,7 @@ export function Film({
   alt,
   priority = false,
   phone = true,
+  once = false,
   className,
 }: {
   /** File stem in /public/media. */
@@ -41,6 +44,8 @@ export function Film({
   priority?: boolean;
   /** false: phones get the 16:9 poster too (square crops in demo B). */
   phone?: boolean;
+  /** Play once and hold the last frame (each time it comes into view), instead of looping. */
+  once?: boolean;
   className?: string;
 }) {
   const allowed = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
@@ -93,7 +98,7 @@ export function Film({
         />
       </picture>
       {allowed && loaded && (onScreen || priority) ? (
-        <video ref={videoRef} muted loop playsInline autoPlay preload="auto" poster={`${base}-poster.jpg`} width={1920} height={1080} aria-hidden="true" tabIndex={-1}>
+        <video ref={videoRef} muted loop={!once} playsInline autoPlay preload="auto" poster={`${base}-poster.jpg`} width={1920} height={1080} aria-hidden="true" tabIndex={-1}>
           <source src={`${base}.webm`} type="video/webm" />
           <source src={`${base}.mp4`} type="video/mp4" />
         </video>

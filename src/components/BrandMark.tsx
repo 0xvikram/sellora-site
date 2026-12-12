@@ -1,5 +1,5 @@
 /**
- * The Sellora pebble (ivory brand): a pebble with dot eyes holding a
+ * The Pebyx pebble (ivory brand): a pebble with dot eyes holding a
  * vermilion price tag. Inline so the nav and footer need no request.
  * Decorative: the wordmark beside it carries the name.
  */

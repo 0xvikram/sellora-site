@@ -1,6 +1,6 @@
-# Sellora
+# Pebyx
 
-The Sellora site: one page, "Ink". Full-bleed sections take turns cream
+The Pebyx site: one page, "Ink". Full-bleed sections take turns cream
 and black, each with a short top-down film of the pebble characters, in
 three colours only: cream `#F4E0C6`, ink `#0D0907`, orange `#E34222`.
 
@@ -23,7 +23,7 @@ npm test                        # Playwright, against the built site
 
 ```
 STATIC_EXPORT=1 NEXT_DIST_DIR=.next-export npm run build
-npx wrangler deploy --assets=.next-export --name sellora --compatibility-date 2026-10-23
+npx wrangler deploy --assets=.next-export --name pebyx --compatibility-date 2026-10-23
 ```
 
 Still placeholders in `src/lib/site.ts`: the domain (`SITE_URL`), the
