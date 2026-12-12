@@ -33,10 +33,10 @@ const MAX_TILT = 12; // deg
 const PILE = 1.5; // chip heights above the letters
 const TONES = ["emerald", "vermilion", "ivory"] as const;
 // The wordmark's geometry (FooterMark.tsx): viewBox and the pebble.
-const VB = { x: 35, y: -1100, w: 2881, h: 1112 };
+const VB = { x: 68, y: -1100, w: 3426, h: 1112 };
 const PEBBLE_BODY =
   "M236 96 C 318 92, 368 176, 366 276 C 364 372, 312 432, 236 432 C 160 432, 112 374, 112 282 C 112 182, 160 100, 236 96 Z";
-const PEBBLE = { x: 25, y: -1200.8, s: 1.15 };
+const PEBBLE = { x: 58, y: -1196.8, s: 1.15 };
 
 type Phase = "lift" | "fall" | "settle" | "rest";
 type Chip = {
@@ -119,7 +119,7 @@ export function FallingLinks() {
           }
         }
       }
-      capTop = oy + (VB.y * -1 - 712) * s;
+      capTop = oy + (VB.y * -1 - 700) * s;
     };
 
     // ---- The surface under a span: letters and resting chips. ----

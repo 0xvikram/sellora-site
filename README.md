@@ -23,7 +23,7 @@ npm test                        # Playwright, against the built site
 
 ```
 STATIC_EXPORT=1 NEXT_DIST_DIR=.next-export npm run build
-npx wrangler deploy --assets=.next-export --name sellora --compatibility-date 2026-10-23
+npx wrangler deploy --assets=.next-export --name pebblon --compatibility-date 2026-10-23
 ```
 
 Still placeholders in `src/lib/site.ts`: the domain (`SITE_URL`), the

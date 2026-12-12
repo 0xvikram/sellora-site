@@ -6,17 +6,17 @@ import { FINE_POINTER, LERP } from "@/lib/pointer";
 
 /*
  * The footer's giant "Pebblon": Figtree 800, -0.04em, in one SVG whose
- * viewBox is the word's own ink box (measured: 2881 x 724 units at 1000,
- * the "S" from x 35 to 567), so it runs exactly edge to edge at any width
+ * viewBox is the word's own ink box (measured: 3426 x 712 units at 1000,
+ * the "P" from x 68 to 604), so it runs exactly edge to edge at any width
  * with nothing distorted, plus room above for the BrandMark pebble (ivory)
- * perched on the "S" with its tag. The pebble blinks every few seconds,
+ * perched on the "P" with its tag. The pebble blinks every few seconds,
  * waves its tag arm while the footer is hovered or focused (CSS), and on
  * fine pointers its eyes follow the pointer a little. Reduced motion:
  * all still. Decorative: the © line names the studio.
  */
 const EYE_X = 242; // the eyes' centre in the pebble's own units
 const EYE_Y = 214;
-const PEBBLE = { x: 25, y: -1200.8, s: 1.15 };
+const PEBBLE = { x: 58, y: -1196.8, s: 1.15 };
 
 export function FooterMark() {
   const svgRef = useRef<SVGSVGElement>(null);
@@ -67,7 +67,7 @@ export function FooterMark() {
   }, []);
 
   return (
-    <svg ref={svgRef} className="ivf-word" viewBox="35 -1100 2881 1112" aria-hidden="true" focusable="false">
+    <svg ref={svgRef} className="ivf-word" viewBox="68 -1100 3426 1112" aria-hidden="true" focusable="false">
       <g className="ivf-pebble" transform={`translate(${PEBBLE.x} ${PEBBLE.y}) scale(${PEBBLE.s})`}>
         <path d="M150 300 C 112 330, 100 372, 104 410" fill="none" stroke="#F9EBD7" strokeWidth="16" strokeLinecap="round" />
         <path
