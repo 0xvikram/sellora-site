@@ -33,7 +33,7 @@ const MAX_TILT = 12; // deg
 const PILE = 1.5; // chip heights above the letters
 const TONES = ["emerald", "vermilion", "ivory"] as const;
 // The wordmark's geometry (FooterMark.tsx): viewBox and the pebble.
-const VB = { x: 68, y: -1100, w: 3426, h: 1112 };
+const VB = { x: 68, y: -1100, w: 3446, h: 1112 }; // +20 right: WebKit sets the text ~9 units wider than Chromium
 const PEBBLE_BODY =
   "M236 96 C 318 92, 368 176, 366 276 C 364 372, 312 432, 236 432 C 160 432, 112 374, 112 282 C 112 182, 160 100, 236 96 Z";
 const PEBBLE = { x: 58, y: -1196.8, s: 1.15 };

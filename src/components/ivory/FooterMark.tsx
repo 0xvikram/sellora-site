@@ -67,7 +67,7 @@ export function FooterMark() {
   }, []);
 
   return (
-    <svg ref={svgRef} className="ivf-word" viewBox="68 -1100 3426 1112" aria-hidden="true" focusable="false">
+    <svg ref={svgRef} className="ivf-word" viewBox="68 -1100 3446 1112" aria-hidden="true" focusable="false">
       <g className="ivf-pebble" transform={`translate(${PEBBLE.x} ${PEBBLE.y}) scale(${PEBBLE.s})`}>
         <path d="M150 300 C 112 330, 100 372, 104 410" fill="none" stroke="#F9EBD7" strokeWidth="16" strokeLinecap="round" />
         <path
